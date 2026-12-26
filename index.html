@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piano in twelve weeks</title>
+<meta name="description" content="A twelve-week beginner piano course with hymns, games, sheet music and YouTube lessons.">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Piano">
+<meta name="theme-color" content="#9b1535"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239b1535'/%3E%3Cpath fill='%23fff' d='M10 16h13v34H10zM25.500 16h13v34h-13zM41 16h13v34H41z'/%3E%3Cpath d='M19 16h9v20h-9zM36 16h9v20h-9z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Noto+Music&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170b0f);--ink:light-dark(#1d1014,#f8ecee);--soft:light-dark(#6b545a,#c5aab0);--line:light-dark(#e6d9dc,#40262d);--red:#9b1535;--deep:#6e0c24;--hot:light-dark(#9b1535,#ff8ba3);--sun:#ffcf3f;--sky:#a9dcff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0}h2{font-size:32px}h3{font-size:20px}p{margin:0}
+button,select{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}
+button.go{background:var(--sun);color:#1d1014;border-color:var(--sun)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #3f9be0;outline-offset:2px}
+.w{max-width:1000px;margin:auto;padding-inline:16px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.soft{color:var(--soft)}[hidden]{display:none!important}
+#today{padding-top:20px}.tcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:12px}
+.tstat{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}.tstat b{font:800 28px/1 Gabarito,sans-serif;color:var(--hot);margin-right:6px}
+.wkd{display:flex;gap:6px}.wkd span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font-size:12px;font-weight:700;color:var(--soft)}.wkd span.y{background:var(--sun);border-color:var(--sun);color:#1d1014}.wkd span.t{border-color:var(--hot)}
+.tgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.tgo>div{background:light-dark(#fff3cf,#33220c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}.tgo h3{font-size:18px}.tgo .row{margin-top:auto}.got{color:light-dark(#22713f,#7be0a0);font-weight:700}
+#toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,180%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;z-index:60;width:max-content;max-width:min(92vw,420px);text-align:center;transition:transform .3s;box-shadow:0 6px 24px #0006}#toast.on{transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+#road{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 28px}#road button{width:52px;height:52px;border-radius:50%;padding:0;border:0;display:grid;place-items:center;font:800 18px Gabarito,sans-serif;color:var(--ink);background:conic-gradient(var(--red) calc(var(--p)*1%),var(--line) 0)}#road button span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg)}#road button.now{outline:3px solid var(--sun);outline-offset:2px}#road button.full span{background:var(--red);color:#fff}
+#badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0 8px}#badges>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 10px;align-items:center}#badges i{grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 16px Gabarito,sans-serif;font-style:normal;background:var(--line);color:var(--soft)}#badges .y{border-color:var(--sun)}#badges .y i{background:var(--sun);color:#1d1014}#badges b{font-size:15px;line-height:1.2}#badges small{font-size:13px;color:var(--soft);line-height:1.25}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff}header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;padding-block:14px 6px}h1{font-size:26px}
+nav{display:flex;gap:4px}nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 10px;border-radius:10px 10px 0 0}nav a.on{background:var(--deep)}
+</style>
+<header><div class="w"><h1>Piano in twelve weeks</h1><nav aria-label="Sections"><a href="#practice">Practice</a><a href="#course">Course</a><a href="#hymns">Hymns</a><a href="#games">Games</a></nav></div></header>
+<main>
+<section id="v-practice">
+<style>
+#tube{position:sticky;top:0;z-index:30;background:#1d1014}#tube .w{padding-block:8px}#tube iframe{display:block;width:100%;max-width:calc(46vh*16/9);aspect-ratio:16/9;margin:auto;border:0;border-radius:8px;background:#000}#tube .row{justify-content:space-between;margin-top:6px}#tube a{color:#fff;font-weight:600;padding:10px 0}#tube button{background:#4d0718;color:#fff;border-color:#a8485e}
+#stage{background:var(--deep);color:#fff}#stage .w{padding-block:12px 18px}
+#sheet{display:block;width:100%;height:clamp(180px,27vh,250px);border-radius:8px 8px 0 0}#stage select{padding-right:6px}#part,#vw{flex:1 1 150px}#own{color:#fff}#own select{min-width:64px}#rec.on,#rec2.on{background:#ff7b6b!important;color:#1d1014!important}
+#lane{display:block;width:100%;height:clamp(150px,27vh,280px)}
+.kb{position:relative;height:120px;touch-action:none;user-select:none;-webkit-user-select:none;border-top:5px solid #d8203f;background:#1d1014}
+.kb button{position:absolute;top:0;min-height:0;padding:0 0 6px;border-radius:0 0 5px 5px;border:1px solid #38262b;display:flex;align-items:flex-end;justify-content:center;font-size:13px;line-height:1.15;touch-action:none;white-space:pre;text-align:center;overflow:hidden}
+.kb .wk{height:100%;background:#fffdf8;color:#1d1014}.kb .bk{height:62%;background:#1d1014;color:#fff;z-index:2}
+.kb .safe{background:#ffe9a6}.kb .bk.safe{background:#a87900}.kb .R{background:var(--sun);color:#1d1014}.kb .L{background:var(--sky);color:#1d1014}.kb .ok{background:#4fc47c;color:#1d1014}.kb .no{background:#ff7b6b;color:#1d1014}
+#msg{min-height:52px;padding:10px 0;font-weight:600}#stage button,#stage select{background:#4d0718;color:#fff;border-color:#a8485e}#stage .kb button.wk{background:#fffdf8;color:#1d1014}#stage .kb button.bk{background:#1d1014}#stage .kb button.R{background:var(--sun);color:#1d1014}#stage .kb button.L{background:var(--sky);color:#1d1014}#stage .kb button.ok{background:#4fc47c}#stage .kb button.no{background:#ff7b6b}
+#stage .kb button{border-color:#38262b}#stage button.go{background:var(--sun);color:#1d1014;border-color:var(--sun)}#stage button[aria-pressed=true]{background:#fff;color:#1d1014}
+#stage .row{margin-top:8px}#stage input{accent-color:var(--sun);flex:1;min-width:110px;height:44px}#song{flex:1 1 200px}
+#sess{padding-block:28px 48px}.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--soft);padding:0;font-size:20px}.tick[aria-pressed=true]{background:#2f9e5b;border-color:#2f9e5b;color:#fff}.step .row{margin-top:10px}button:disabled{opacity:.5;cursor:default}.lock p{opacity:.6}.lk{display:block;font-size:14px;color:var(--soft)}a.yt{display:inline-flex;align-items:center;min-height:44px;color:var(--hot);font-weight:600}
+.vid{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}.vid svg{width:56px}.vid b{display:block;line-height:1.3}.vid small{font-size:14px;color:var(--soft)}
+.hym{background:light-dark(#fff3cf,#33220c);margin-inline:-16px;padding-inline:16px}.hym h3{margin-bottom:4px}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:14px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+</style>
+<div id="tube" hidden><div class="w"><div id="tubein"></div><div class="row"><a id="tubea" target="_blank" rel="noopener">Open on YouTube</a><button id="tubex">Close video</button></div></div></div>
+<div id="stage"><div class="w">
+<div class="row" style="margin:0 0 10px"><select id="song" aria-label="Song"></select><span class="row" style="margin:0" id="hands" role="group" aria-label="Hand"><button data-h="R">Right</button><button data-h="L">Left</button><button data-h="B">Both</button></span></div>
+<canvas id="sheet" hidden aria-label="Sheet music"></canvas><canvas id="lane" aria-label="Falling notes"></canvas><div class="kb" id="kb"></div>
+<div id="msg" aria-live="polite"></div>
+<div class="row" style="margin-top:0"><button id="listen">Listen</button><button id="learn" class="go">Learn it</button><button id="along">Play along</button><button id="stop">Stop</button><button id="solb" aria-pressed="false">Sol-fa names</button><button id="keyb" hidden>Doh is C</button><button id="mic">Hear my piano</button></div>
+<div class="row"><select id="part" aria-label="Bars to practise"></select><select id="vw" aria-label="View"><option value="fall">Falling notes</option><option value="sheet">Sheet music</option><option value="both">Both views</option></select></div>
+<div class="row" id="own" hidden><label for="ba">From bar</label><select id="ba"></select><label for="bz">to bar</label><select id="bz"></select></div>
+<div class="row"><button id="auto" aria-pressed="false">Speed up as I improve</button><button id="rec">Record</button></div>
+<div class="row"><label for="spd">Speed <span id="spdv"></span></label><input id="spd" type="range" min="40" max="120" step="5"></div>
+<p style="font-size:14px">Learn it waits for each right note. Play along keeps the beat, and plays the other hand for you. Pick a few bars to repeat them until they are clean. Yellow is right hand, blue is left.</p>
+</div></div>
+<div class="w" id="today"></div><div class="w" id="sess"></div>
+</section>
+<section id="v-course" hidden>
+<style>
+#recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:12px}#recs>div{border:1px solid var(--line);border-radius:12px;padding:12px}#recs video{display:block;width:100%;aspect-ratio:16/9;background:#6e0c24;border-radius:8px;margin:8px 0}
+#v-course{padding-block:28px 48px}#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}#stats b{display:block;font:800 36px/1 Gabarito,sans-serif;color:var(--hot)}
+details{border-top:1px solid var(--line)}summary{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary>b{font:800 36px/1 Gabarito,sans-serif;color:var(--hot)}
+.days{display:grid;gap:8px;padding:0 0 18px}.days button{text-align:left;display:flex;justify-content:space-between;gap:10px}
+</style>
+<div class="w"><h2>Twelve weeks, sixty sessions</h2><p style="margin-top:10px;max-width:62ch">Five sessions a week, about 25 minutes each, and every session ends with a hymn. Each session opens when you finish the one before it, so you follow the path in order. You can always go back to a finished session. If you miss days, carry on from where you stopped: nothing expires.</p><div id="stats"></div><h3>Your road</h3><p class="soft" style="margin-top:4px">Each circle is a week. It fills as you finish its sessions. Tap one to open it.</p><div id="road"></div><div id="weeks"></div><h3 style="margin-top:32px" id="bhead">Badges</h3><div id="badges"></div>
+<h3 style="margin-top:32px" id="rechead">Recordings</h3><p class="soft" style="margin:4px 0 12px;max-width:62ch">Record yourself now and then, and hear how far you have come. Up to three minutes each. They stay in this browser, on this device.</p><button id="rec2" class="go">Record</button><p id="recmsg" aria-live="polite" style="margin-top:10px;font-weight:600"></p><div id="recs"></div>
+<h3 style="margin-top:32px">Back up your progress</h3><p class="soft" style="margin:4px 0 12px;max-width:62ch">Your progress is saved in this browser only. Save a backup file now and then, or use it to move to another phone or laptop. Recordings are not included.</p><div class="row"><button id="bsave">Save a backup</button><button id="bload">Restore a backup</button><input id="bfile" type="file" accept=".json,application/json" hidden></div><p id="bmsg" aria-live="polite" style="margin-top:10px;font-weight:600"></p>
+<h3 style="margin-top:32px">Where you will be at the end</h3><p style="margin-top:8px;max-width:62ch">You should manage twelve hymns with a simple left hand (twenty if you take the extras), several other short pieces, and enough sol-fa to find the tune of any hymn in your book. Playing all four printed parts at once takes longer. Fast classical pieces and reading at sight take years, so they are not promised here. Stop and rest if your hands or wrists hurt.</p></div>
+</section>
+<section id="v-hymns" hidden>
+<style>
+#v-hymns{padding-block:28px 48px}#hfind{width:100%;min-height:48px;font:16px Figtree,system-ui,sans-serif;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 14px;margin-top:14px}
+#hbox{background:var(--deep);color:#fff;padding:18px 0 22px;margin-top:20px}#hbox h3{font-size:26px;margin-bottom:2px}#hbox .row{margin:12px 0}#dohs button{min-width:48px;padding:8px}#hbox button.go{color:#1d1014}#dohs button{background:#4d0718;color:#fff;border-color:#a8485e}#dohs button[aria-pressed=true]{background:#fff;color:#1d1014}
+#hlist{margin-top:8px}#hlist button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;align-items:baseline}#hlist b{color:var(--hot)}#hlist small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.sf{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 12px;margin:14px 0 0;max-width:62ch}.sf dt{font:800 20px Gabarito,sans-serif;color:var(--hot)}.sf dd{margin:0}
+</style>
+<div class="w"><h2>Play any hymn in the book</h2><p style="margin-top:10px;max-width:62ch">All 500 titles from Indirimbo zo Guhimbaza Imana. Choose one and the keyboard shows where its sol-fa sits. Read the top line in your book: that is the tune. Hymns with a Play button are in the player, note by note.</p></div>
+<div id="hbox"><div class="w"><h3 id="hname"></h3><p id="hinfo"></p><div class="row" id="dohs" role="group" aria-label="Doh"></div><div class="kb" id="hkb"></div><div class="row"><button id="hplay" class="go">Play in the player</button></div></div></div>
+<div class="w"><input id="hfind" type="search" placeholder="Search by number, title or English name" aria-label="Search hymns"><div id="hlist"></div><p id="hmore" class="soft" style="margin-top:12px"></p>
+<h3 style="margin-top:32px">Reading the sol-fa in your book</h3><dl class="sf"><dt>d r m</dt><dd>d r m f s l t are the seven steps up from doh.</dd><dt>s, d’</dt><dd>A small stroke low beside a letter means the octave below. High means the octave above.</dd><dt>| :</dt><dd>A tall line starts a bar. Each colon starts a new beat, and a short line marks the middle of the bar.</dd><dt>d . r</dt><dd>A dot splits the beat in half. A dot and comma give a long note and a quick one.</dd><dt>–</dt><dd>A dash holds the note for another beat. A gap is silence.</dd><dt>fe ta</dt><dd>fe is f raised one key. ta is t lowered one key. de, re and se are raised too.</dd><dt>4 lines</dt><dd>Top line is soprano (the tune), then alto, tenor and bass. Start with the top line, then add the bottom one with your left hand.</dd></dl></div>
+</section>
+<section id="v-games" hidden>
+<style>
+#v-games{padding-block:28px 48px}#gpick{margin:16px 0}#gbox{background:var(--deep);color:#fff;padding:20px 0}#gq{font:800 34px/1.15 Gabarito,sans-serif;min-height:44px}#ginfo{min-height:48px;margin:8px 0 12px}#gbox .kb{margin-top:12px}
+#gheard{min-height:52px;margin-top:12px;font-weight:700;font-size:18px;line-height:1.4}#gmic[aria-pressed=true]{background:#7be0a0;color:#1d1014;border-color:#7be0a0}
+#staff{display:block;width:100%;max-width:300px;height:150px;background:#fffdf8;border-radius:10px;margin-top:10px}#pad{width:100%;height:150px;font-size:24px;background:var(--sun);color:#1d1014;border:0;margin-top:12px;touch-action:none}#pad:active{background:#fff}
+#beats{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-top:12px}#beats i{height:36px;border-radius:4px;background:#4d0718}#beats i.x{background:var(--sky)}#beats i.now{outline:3px solid #fff}
+</style>
+<div class="w"><h2>Games and jams</h2><div class="row" id="gpick"></div></div>
+<div id="gbox"><div class="w"><div id="gq"></div><p id="ginfo"></p><button id="gstart" class="go">Start</button> <button id="gmic" aria-pressed="false">Hear my piano</button> <button id="gback" hidden>Back to the session</button><p id="gheard" aria-live="polite"></p><svg id="staff" viewBox="0 0 300 150" hidden aria-label="Note on a staff"></svg><div id="beats" hidden></div><button id="pad" hidden>Tap here</button><div class="kb" id="gkb"></div></div></div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div><canvas id="fx" aria-hidden="true"></canvas>
+<script>
+// ---------- Storage in this browser ----------
+const Store=(()=>{let p;const open=()=>p||=new Promise((ok,no)=>{const q=indexedDB.open('piano12',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const run=async(m,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction('kv',m),q=f(t.objectStore('kv'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no({code:'quota_or_state'})})};
+return{get:k=>run('readonly',o=>o.get(k)),set:(k,v)=>run('readwrite',o=>o.put(v,k)),del:k=>run('readwrite',o=>o.delete(k)),keys:()=>run('readonly',o=>o.getAllKeys())}})();
+const HOME={db:{doc:p=>({get:async()=>{const v=await Store.get(p);return{exists:v!=null,data:()=>v,metadata:{}}},set:v=>Store.set(p,v),delete:()=>Store.del(p)}),
+collection:c=>({get:async()=>{const ks=(await Store.keys()).filter(k=>k.startsWith(c+'/'));return{docs:await Promise.all(ks.map(async k=>{const v=await Store.get(k);return{id:k.slice(c.length+1),data:()=>v}}))}}})},
+assets:{upload:async b=>{const id='a'+Date.now();await Store.set('blob-'+id,b);return{id}},delete:async id=>{await Store.del('blob-'+id);return{deleted:true}}},use:async n=>HOME[n]||null};
+// ---------- Content ----------
+// Notes: name, octave (carried on), /beats (default 1). "-" is a rest, "+" joins a chord.
+const C='C3+E3+G3',G='B2+D3+G3',F='C3+F3+A3';
+const rep=(s,n)=>Array(n).fill(s).join(' ');
+const shuf=(a,b,c)=>`${a}+${b} ${a}+${b} ${a}+${c} ${a}+${c}`;
+const bC=shuf('C3','G3','A3'),bF=shuf('F2','C3','D3'),bG=shuf('G2','D3','E3'),riff='C5/.67 Eb5/.33 F5/.67 Eb5/.33 C5 -';
+const bach=(a,b,c,d,e)=>[rep(`${a}/.5 ${b}/3.5`,1),`-/1 ${c}/.5 ${d}/.5 ${e}/.5 ${c}/.5 ${d}/.5 ${e}/.5`];
+const pre=[['C4','E4','G4','C5','E5'],['C4','D4','A4','D5','F5'],['B3','D4','G4','D5','F5'],['C4','E4','G4','C5','E5']].map(x=>bach(...x));
+const SONGS={
+mary:{n:'Mary had a little lamb',b:4,bpm:92,pos:60,R:'E4 D C D|E E E/2|D D D/2|E G G/2|E D C D|E E E E|D D E D|C/4',L:'C3/4|C3/4|G3/4|C3/4|C3/4|C3/4|G3/4|C3/4'},
+ode:{n:'Ode to joy (Beethoven)',b:4,bpm:100,pos:60,R:'E4 E F G|G F E D|C C D E|E/1.5 D/.5 D/2|E E F G|G F E D|C C D E|D/1.5 C/.5 C/2',L:'C3/4|G3/4|C3/4|G3/4|C3/4|G3/4|C3/4|G3/2 C3/2'},
+saints:{n:'When the saints go marching in',b:4,bpm:120,pos:60,R:'- C4 E F|G/4|- C E F|G/4|- C E F|G/2 E/2|C/2 E/2|D/4|- E E D|C/3 C|E/2 G G|F/4|-/2 E F|G/2 E/2|C/2 D/2|C/4',L:[C,C,C,C,C,C,C,G,C,C,C,F,F,C].map(c=>c+'/4').join('|')+`|${C}/2 ${G}/2|${C}/4`},
+blues:{n:'Kitchen blues (12 bars)',b:4,bpm:100,R:[riff,'-/4',riff,'-/4',riff,'-/4',riff,'-/4','G5 F5 Eb5 C5','F5 Eb5 C5/2',riff,'C5/2 -/2'].join('|'),L:[bC,bC,bC,bC,bF,bF,bC,bC,bG,bF,bC,'G2+D3/4'].join('|')},
+elise:{n:'Für Elise, opening (Beethoven)',b:3,bpm:66,R:'-/2 E5/.5 D#/.5|E/.5 D#/.5 E/.5 B4/.5 D5/.5 C/.5|A4/1 -/.5 C/.5 E/.5 A/.5|B/1 -/.5 E/.5 G#/.5 B/.5|C5/1 -/.5 E4/.5 E5/.5 D#/.5|E/.5 D#/.5 E/.5 B4/.5 D5/.5 C/.5|A4/1 -/.5 C/.5 E/.5 A/.5|B/1 -/.5 E/.5 C5/.5 B4/.5|A/3',L:['-/3','-/3',...[1,2,1].map(k=>k==1?'A2/.5 E3/.5 A3/.5 -/1.5':'E2/.5 E3/.5 G#3/.5 -/1.5'),'-/3',...[1,2,1].map(k=>k==1?'A2/.5 E3/.5 A3/.5 -/1.5':'E2/.5 E3/.5 G#3/.5 -/1.5')].join('|')},
+pop:{n:'Four-chord pop loop',b:4,bpm:92,R:rep([['C4+E4+G4'],['B3+D4+G4'],['C4+E4+A4'],['C4+F4+A4']].map(c=>`${c} ${c} ${c} ${c}`).join('|'),2)+' C4+E4+G4/4',L:rep('C3/4|G2/4|A2/4|F2/4',2)+' C3/4'},
+hills:{n:'Hills at dusk (five-note 6/8 tune)',b:3,p:1.5,bpm:84,R:'E5/.5 D/.5 C/.5 D/1 E/.5|G/1 E/.5 D/1.5|C/.5 D/.5 C/.5 A4/1 G/.5|A/1 C5/.5 D/1.5|E/.5 D/.5 C/.5 D/1 E/.5|G/.5 A/.5 G/.5 E/1 D/.5|C/1 A4/.5 G/1 A/.5|C5/3',L:'C3/1.5 G3/1.5|A2/1.5 E3/1.5|F2/1.5 C3/1.5|G2/1.5 D3/1.5|C3/1.5 G3/1.5|A2/1.5 E3/1.5|F2/1.5 G2/1.5|C3/3'},
+canon:{n:'Canon (Pachelbel, in C)',b:4,bpm:80,R:'E5/2 D/2|C/2 B4/2|A/2 G/2|A/2 B/2|E5 C D B4|C5 A4 B G|A F G E|F A G B|C5/4',L:rep('C3 G3 G2 D3|A2 E3 E2 B2|F2 C3 C3 G3|F2 C3 G2 D3',2)+'|C3/4'},
+h15:{n:"15. Urukundo rwa Yesu",hy:15,fR:'5 3 3 2 3 5 5 3 3 5 3 3 2 2 5 3 3 2 3 5 5 5 5 4 1 3 2 1 5 3 5 3 5 5 3 1 3 2 5 3 5 3 5 3 5 1 3 2 1',posL:1,key:'C',b:4,bpm:96,o:0,R:"s m m r|m s s/2|l l d' l|l s s/2|s m m r|m s s/2|l l s d|m r d/2|s/2 m s|l d'/3|s/2 m d|m r/3|s/2 m s|l d'/2 l|s d m r|d/4",L:"C3/4|C3/4|F3/4|C3/4|C3/4|C3/4|F3/2 C3/2|G3/2 C3/2|C3/4|F3/4|C3/4|G3/4|C3/4|F3/4|C3/2 G3/2|C3/4"},
+h355:{n:"355. Turakuramya Mana",hy:355,fR:'3 3 4 5 5 4 3 2 1 1 2 3 3 2 2 3 3 4 5 5 4 3 2 1 1 2 3 2 1 1 2 2 3 1 2 3 4 3 1 2 3 4 3 2 1 2 1 3 3 4 5 5 4 3 2 1 1 2 3 2 1 1',posL:1,key:'G',b:4,bpm:104,o:0,R:"m m f s|s f m r|d d r m|m/1.5 r/.5 r/2|m m f s|s f m r|d d r m|r/1.5 d/.5 d/2|r r m d|r m/.5 f/.5 m d|r m/.5 f/.5 m r|d r s,/2|m m f s|s f m r|d d r m|r/1.5 d/.5 d/2",L:"C3/4|G3/4|C3/4|G3/4|C3/4|G3/4|C3/4|G3/2 C3/2|G3/4|G3/4|G3/4|G3/2 -/2|C3/4|G3/4|C3/4|G3/2 C3/2"},
+h84:{n:"84. Dushime Nyir’ Umugisha",hy:84,fR:'4 4 3 2 1 1 2 3 3 3 3 2 1 4 3 2 1 2 3 2 1 2 3 1 5 3 1 2 4 3 2 1',key:'G',b:4,bpm:80,o:0,R:"-/3 d|d t, l, s,|d r m m|m m r d|f m r d|r m r d|l, t, d s|m d r f|m r d/2",L:"-/3 C3|C3 G2 A2 E2|A2 G2 C3 C3|C3 C3 G2 A2|F2 C3 G2 A2|G2 C3 G2 E2|F2 G2 C3 C3|C3 A2 G2 D3|E3/.5 F3/.5 G2 C3/2"},
+h100:{n:"100. Nta Nshuti Nziza Nka Yesu",hy:100,key:'F',b:4,bpm:76,o:12,R:"s/1.5 s/.5 l/.5 s/.5 m/.5 d/.5|d/2 l,/2|s,/1.5 d/.5 m/.5 d/.5 s/.5 m/.5|r/4|s/1.5 s/.5 l/.5 s/.5 m/.5 d/.5|d/2 l,/2|s,/1.5 d/.5 m/.5 r/.5 d/.5 t,/.5|d/4|r/1.5 de/.5 r/.5 m/.5 f/.5 r/.5|m/2 s/2|l/1.5 l/.5 s/.5 m/.5 f/.5 m/.5|r/4|s/1.5 s/.5 l/.5 s/.5 m/.5 d/.5|d/2 l,/2|s,/1.5 d/.5 m/.5 r/.5 d/.5 t,/.5|d/4",L:"C3+E3+G3/4|C3+F3+A3/4|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/4|C3+F3+A3/4|C3+E3+G3/2 B2+D3+G3/2|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/4|C3+F3+A3/2 C3+E3+G3/2|B2+D3+G3/4|C3+E3+G3/4|C3+F3+A3/4|C3+E3+G3/2 B2+D3+G3/2|C3+E3+G3/4"},
+h361:{n:"361. Ubuntu Butangaje!",hy:361,key:'F',b:3,bpm:80,o:12,R:"-/2 s,/.5 l,/.5|d/2 m/.5 d/.5|m/2 r|d/2 l,|s,/2 s,/.5 l,/.5|d/2 m/.5 d/.5|m/2 r/.5 m/.5|s/5 r/.5 m/.5|s/2 s/.5 m/.5|d/2 l,/.5 s,/.5|d/2 l,|s,/2 s,/.5 l,/.5|d/2 m/.5 d/.5|m/2 r|d/3",L:"-/3|C3+E3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/3|C3+E3+G3/3|C3+E3+G3/3|B2+D3+G3/3|B2+D3+G3/3|C3+E3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/3|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3"},
+h196:{n:"196. Mbes’ Urashaka Kunesh’ Ibyaha?",hy:196,key:'Bb',b:4,bpm:92,o:12,R:"s, s,/.5 s,/.5 s, s,/.5 s,/.5|l, l,/.5 l,/.5 s,/1.5 d/.5|t, r/.75 de/.25 r/2|d m/.75 re/.25 m/2|s, s,/.5 s,/.5 s, s,/.5 s,/.5|l, l,/.5 l,/.5 s,/1.5 d/.5|t, t,/.75 t,/.25 r d/.5 t,/.5|d/3 s,/.5 d/.5|m/2 m/2|r/.5 d/.5 d/.5 l,/.5 s, t,/.75 d/.25|r/3 d/.75 r/.25|m/3 s,/.5 d/.5|m/2 m/2|r/.5 d/.5 d/.5 l,/.5 s, t,/.75 d/.25|r/1.5 f/.5 m r/.75 r/.25|d/4",L:"C3 E3+G3 C3 E3+G3|F2 C3+A3 C3 E3+G3|G2 D3+B3 G2 D3+B3|C3 E3+G3 C3 E3+G3|C3 E3+G3 C3 E3+G3|F2 C3+A3 C3 E3+G3|G2 D3+B3 G2 D3+B3|C3 E3+G3 C3 E3+G3|C3 E3+G3 C3 E3+G3|F2 C3+A3 C3 E3+G3|G2 D3+B3 G2 D3+B3|C3 E3+G3 C3 E3+G3|C3 E3+G3 C3 E3+G3|F2 C3+A3 C3 E3+G3|G2 D3+B3 G2 D3+B3|C3+E3+G3/4"},
+h166:{n:"166. Ayi Rutare Rw’ Imana",hy:166,key:'Bb',b:3,bpm:72,o:0,R:"-/2 s/.75 l/.25|s m d'/.75 l/.25|s/2 d'/.5 r'/.5|m'/1.5 r'/.5 d'/.5 t/.5|d'/2 t/.5 d'/.5|r'/1.5 r'/.5 t/.5 s/.5|d'/2 t/.5 d'/.5|r'/1.5 r'/.5 t/.5 s/.5|d'/2 s/.75 l/.25|s m d'/.75 l/.25|s/2 d'/.5 r'/.5|m'/1.5 r'/.5 d'/.5 t/.5|d'/3",L:"-/3|C3+E3+G3/3|C3+E3+G3/3|C3+E3+G3/1.5 C3+F3+A3/.5 B2+D3+G3/1|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3|C3+E3+G3/3|C3+E3+G3/3|C3+E3+G3/1.5 C3+F3+A3/.5 B2+D3+G3/1|C3+E3+G3/3"},
+h200:{n:"200. Ur’ Uwera Wera",hy:200,key:'E',b:4,bpm:88,o:0,R:"d d m m|s/2 s/2|l/2 l l|s/2 m/2|s/1.5 s/.5 s s|d'/2 t s|r s l/1.5 s/.5|s/4|d d m m|s/2 s/2|l/2 l l|s/2 s/2|d'/2 s s|l/2 m/2|f r r/1.5 d/.5|d/4",L:"C3/2 A2/2|G2/2 G3/2|F2/2 F3/2|C3/4|B2/2 C3 B2|A2/2 B2 C3|D3/4|G2/4|C3/2 A2/2|G2/2 C3/2|F2/2 F3/2|C3/4|A2/2 E2/2|F2/2 C3/2|F2/2 G2/1.5 C3/.5|C3/4"},
+h65:{n:"65. Nkunda Kwiringira Yesu",hy:65,key:'Ab',b:4,bpm:88,o:12,R:"m r d/1.5 t,/.5|l, d l, s,|d m s/1.5 m/.5|r d r/2|m r d/1.5 t,/.5|l, d l, s,|d m l,/1.5 r/.5|d t, d/2|m s s m|r d m r|m s s/1.5 m/.5|r d r/2|m r d s,|f/1.5 l,/.5 l, s,|d m l,/1.5 r/.5|d t, d/2",L:"C3+E3+G3/4|C3+F3+A3/2 C3+E3+G3/2|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/4|C3+F3+A3/2 C3+E3+G3/2|C3+E3+G3/2 C3+F3+A3/2|B2+D3+G3/2 C3+E3+G3/2|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/4|C3+F3+A3/2 C3+E3+G3/2|C3+E3+G3/2 C3+F3+A3/2|B2+D3+G3/2 C3+E3+G3/2"},
+h113:{n:"113. Yesu Araguhamagaran’ Ituza",hy:113,key:'Ab',b:3,p:1.5,bpm:66,o:12,R:"m/.75 r/.25 d/.5 d/.5 t,/.5 d/.5|r/.5 d/.5 l,/.5 l,/.5 s,/1|d/.5 d/.5 d/.5 m/.75 r/.25 d/.5|r/3|m/.75 r/.25 d/.5 d/.5 t,/.5 d/.5|r/.5 d/.5 l,/.5 l,/.5 s,/1|d/.5 d/.5 f/.5 m/.75 d/.25 r/.5|d/2.5 s,/.5|r/2.5 m/.5|d/1 r/.5 m/1.5|r/.5 r/.5 r/.5 m/.25 m/.75 fe/.5|s/1 fe/.5 f/1.5|m/.75 r/.25 d/.5 d/.5 t,/.5 d/.5|r/.5 d/.5 l,/.5 l,/.5 s,/1|d/.25 d/.75 f/.5 m/.25 d/.75 r/.5|d/3",L:"C3+E3+G3/3|C3+F3+A3/1.5 C3+E3+G3/1.5|C3+E3+G3/1.5 D3+F#3+A3/1.5|B2+D3+G3/3|C3+E3+G3/3|C3+F3+A3/1.5 C3+E3+G3/1.5|C3+E3+G3/1.5 B2+D3+G3/1.5|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3|B2+D3+G3/1.5 C#3+E3+A3/1.5|B2+D3+G3/3|C3+E3+G3/3|C3+F3+A3/1.5 C3+E3+G3/1.5|C3+E3+G3/1.5 B2+D3+G3/1.5|C3+E3+G3/3"},
+h34:{n:"34. Nimbon’ Amahoro",hy:34,key:'Db',b:4,bpm:84,o:0,R:"-/3 s|s/2 f m|m/2 r m|f l s f|m/3 s|d'/2 t l|l/2 s fe|s/3 s|d'/3 t|l/2 l l|r'/2 r' d'|t/2 l s|d'/3 d'|d'/2 t/1.5 d'/.5|d'/2 s s|s/6 s s|s/6 m s|l/2 l d'|d'/2 t/1.5 d'/.5|d'/4",L:"-/4|C3/2 C3 C3/.5 E3/.5|G3/2 F3 E3|D3/2 G2 B2|C3/4|A2/2 B2 C3|C3/2 D3/2|G2/4|C3/3 E3|F3/3 E3|D3/4|G2/3 F3|E3/3 F3|G3/2 G2/2|C3/4|C3/4|G2/4|G2/4|C3/4|F3/4|G3/2 G2/2|C3/4"},
+h41:{n:"41. Yes’ Abe Hamwe Nawe Hose",hy:41,key:'Db',b:4,bpm:84,o:0,R:"m/1.5 m/.5 m/.5 m/.5 m/.5 m/.5|s r m/2|l/1.5 l/.5 l/.5 l/.5 l/.5 l/.5|l/2 s/2|s/1.5 s/.5 s/.5 s/.5 s/.5 s/.5|s/2 m/2|m/1.5 m/.5 l/.5 s/.5 d/.5 r/.5|m r d m/.75 f/.25|s d' m' r'/.75 d'/.25|l d'/2 t/.75 l/.25|s/1.5 l/.5 s/.5 m/.5 d/.5 m/.5|r/3 m/.75 f/.25|s d' m' r'/.75 d'/.25|l d'/2 d'/.75 l/.25|s/.5 m/.5 d/.5 r/.5 m r|d/4",L:"C3+E3+G3/4|C3+E3+G3/1 B2+D3+G3/1 C3+E3+G3/2|C3+F3+A3/4|C3+F3+A3/2 C3+E3+G3/2|B2+D3+G3/4|C3+E3+G3/4|C3+E3+G3/4|B2+D3+G3/2 C3+E3+G3/2|C3+E3+G3/4|C3+F3+A3/4|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/4|C3+F3+A3/4|C3+E3+G3/2 B2+D3+G3/2|C3+E3+G3/4"},
+h7:{n:"7. Ubwo Yes’ Azagaruka",hy:7,key:'E',b:3,p:1,bpm:96,o:0,R:"-/2 d/.5 r/.5|m m m/.5 f/.5|s s l|m m r|d d d/.5 r/.5|m m m/.5 f/.5|s s l|m m r|d/2 d'/.5 t/.5|l l d'|s s l/.75 s/.25|d d r|m s d'/.5 t/.5|l l d'|s s l|s d r|d/3",L:"-/3|C3+E3+G3/3|C3+E3+G3/2 C3+F3+A3/1|C3+E3+G3/2 B2+D3+G3/1|C3+E3+G3/3|C3+E3+G3/3|C3+E3+G3/2 C3+F3+A3/1|C3+E3+G3/2 B2+D3+G3/1|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/3|C3+E3+G3/2 B2+D3+G3/1|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/2 C3+F3+A3/1|C3+E3+G3/2 B2+D3+G3/1|C3+E3+G3/3"},
+h184:{n:"184. Mwese, Nimuvuz’ Impundu",hy:184,key:'D',b:2,p:1,bpm:76,o:0,R:"d' t/.75 l/.25|s/1.5 f/.5|m r|d/1.5 s/.5|l/1.5 l/.5|t/1.5 t/.5|d'/1.5 d'/.5|d'/.5 t/.5 l/.5 s/.5|s/.75 f/.25 m/.5 d'/.5|d'/.5 t/.5 l/.5 s/.5|s/.75 f/.25 m/.5 m/.5|m/.5 m/.5 m/.5 m/.25 f/.25|s/1.5 f/.25 m/.25|r/.5 r/.5 r/.5 r/.25 m/.25|f/1.5 m/.25 r/.25|d/.5 d'/1 l/.5|s/.75 f/.25 m/.5 f/.5|m r|d/2",L:"C3+E3+G3/2|C3+E3+G3/2|C3+E3+G3/1 B2+D3+G3/1|C3+E3+G3/2|C3+F3+A3/2|B2+D3+G3/2|C3+E3+G3/2|C3+E3+G3/2|C3+E3+G3/2|C3+E3+G3/2|C3+E3+G3/2|C3+E3+G3/2|C3+E3+G3/2|B2+D3+G3/2|B2+D3+G3/2|C3+E3+G3/2|C3+E3+G3/2|C3+E3+G3/1 B2+D3+G3/1|C3+E3+G3/2"},
+h40:{n:"40. Tubane N’ Umwami",hy:40,key:'F',b:3,p:1,bpm:100,o:0,R:"-/2 d/.5 r/.5|m m r|d/2 d/.5 m/.5|s s f|m/2 m/.5 m/.5|f l f|m s m|r/2 d/.5 r/.5|m m r|d/2 d/.5 m/.5|s s f|m/2 m/.5 m/.5|f l f|m d r|d/3|s r s|m/2 m/.5 m/.5|l m s|f/2 f/.5 f/.5|f/2 m/.5 r/.5|m s d/.5 r/.5|m d r|d/3",L:"-/3|C3+E3+G3/2 B2+D3+G3/1|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/2 B2+D3+G3/1|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/1 B2+D3+G3/2|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3|C#3+E3+A3/3|D3+F3+A3/3|B2+D3+G3/3|C3+E3+G3/2 C3+F3+A3/1|C3+E3+G3/1 B2+D3+G3/2|C3+E3+G3/3"},
+h89:{n:"89. Gihe Cyiza Cyo Gusenga",hy:89,key:'B',b:3,p:1,bpm:108,o:0,R:"-/2 d|m/2 f|s/2 s|l/2 t|d'/2 l|s/2 m|m r d|r/2 m|r/2 d|m/2 f|s/2 s|l/2 t|d'/2 l|s/2 m|m r d|m/2 r|d/2 s|d'/2 t|d'/2 l|s/2 m|s/2 s|d'/2 t|d'/2 l|s/2 m|r/2 d|m/2 f|s/2 s|l/2 t|d'/2 l|s/2 m|m r d|m/2 r|d/3",L:"-/3|C3+E3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+F3+A3/3|C3+E3+G3/3|C3+E3+G3/3|B2+D3+G3/3|B2+D3+G3/3|C3+E3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+F3+A3/3|C3+E3+G3/3|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/3|C3+E3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+F3+A3/3|C3+E3+G3/3|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3"},
+h144:{n:"144. Mukiza, Ndamaramaje",hy:144,key:'Ab',b:3,p:1,bpm:72,o:12,R:"-/1.5 s,/.5 s,/.5 d/.5|m/1.5 m/.5 r/.5 d/.5|l,/1.5 r/.5 d/.5 l,/.5|s,/1.5 d/.5 m/.5 d/.5|r/1.5 s,/.5 s,/.5 d/.5|m/1.5 m/.5 r/.5 d/.5|l,/1.5 r/.5 d/.5 l,/.5|s,/.5 d/.5 m r|d/1.5 s,/.5 d/.5 m/.5|s/1.5 s/.5 f/.5 m/.5|f/1.5 s,/.5 t,/.5 r/.5|f/1.5 f/.5 m/.5 r/.5|m/1.5 s,/.5 s,/.5 d/.5|m/1.5 m/.5 r/.5 d/.5|l,/1.5 r/.5 d/.5 l,/.5|s,/.5 d/.5 m r|d/3",L:"-/3|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/3|B2+D3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/1 B2+D3+G3/2|C3+E3+G3/3|C3+E3+G3/3|B2+D3+G3/3|B2+D3+G3/3|C3+E3+G3/3|C3+E3+G3/3|C3+F3+A3/3|C3+E3+G3/1 B2+D3+G3/2|C3+E3+G3/3"},
+h88:{n:"88. Ntumpiteho Mukiza We",hy:88,key:'Ab',b:4,p:1,bpm:76,o:12,R:"m/1.5 r/.5 d/.75 t,/.25 d/.75 l,/.25|s,/2 d/2|r/1.5 r/.5 d r|m/4|m/1.5 r/.5 d/.75 t,/.25 d/.75 l,/.25|s,/2 d/2|r/1.5 d/.5 m r|d/4|s/2 m/2|r/1.5 d/.5 l,/2|s, d m d|r/4|m/1.5 r/.5 d/.75 t,/.25 d/.75 l,/.25|s,/2 d/2|r/1.5 d/.5 m r|d/4",L:"C3+E3+G3/2 C3+F3+A3/2|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/4|C3+E3+G3/2 C3+F3+A3/2|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/4|C3+E3+G3/4|C3+F3+A3/4|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/2 C3+F3+A3/2|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/4"},
+h4:{n:"4. Har’ Amakuru Meza",hy:4,key:'Eb',b:4,p:1,bpm:96,o:0,R:"-/3 m/.5 f/.5|s fe/.5 s/.5 d' t/.5 l/.5|s/.5 l/.5 d/.5 r/.5 m m/.5 f/.5|s l/.5 s/.5 d t,/.5 d/.5|r/3 m/.5 f/.5|s fe/.5 s/.5 d' t/.5 l/.5|s/.5 l/.5 d/.5 r/.5 m f/.5 l/.5|s f/.5 m/.5 r m/.5 r/.5|d/3 s|l/.5 f/1.5 d' t/.5 l/.5|l/.5 s/.5 s/.5 m/.5 s m/.5 f/.5|s l/.5 s/.5 d d|r/3 m/.5 f/.5|s d' l d'|s/.75 l/.25 d/.5 r/.5 m f/.5 l/.5|s f/.5 m/.5 r m/.5 r/.5|d/4",L:"-/4|C3+E3+G3/4|C3+E3+G3/4|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/4|C3+E3+G3/3 C3+F3+A3/1|C3+E3+G3/2 B2+D3+G3/2|C3+E3+G3/4|C3+F3+A3/4|C3+E3+G3/4|C3+E3+G3/4|B2+D3+G3/4|C3+E3+G3/2 C3+F3+A3/2|C3+E3+G3/3 C3+F3+A3/1|C3+E3+G3/2 B2+D3+G3/2|C3+E3+G3/4"},
+h191:{n:"191. Ngiz’ Amahirwe Nd’ Uwa Yesu",hy:191,key:'G',b:4.5,p:1.5,bpm:72,o:0,R:"-/3 m/.5 r/.5 d/.5|s/1.5 s/1.5 f/.5 s/.5 l/.5|s/3 s/.5 m/.5 s/.5|d'/1.5 t/1 t/.5 l/.5 s/.5 fe/.5|s/3 m/.5 r/.5 d/.5|s/1.5 s/1.5 f/.5 s/.5 l/.5|s/3 d/.5 r/.5 m/.5|f/1.5 r/1.5 d/.5 r/.5 t,/.5|d/3 s/.5 s/.5 s/.5|d'/1.5 s/1.5 l/.5 l/.5 l/.5|s/3 s/.5 s/.5 s/.5|l/1.5 d'/1.5 t/.5 t/.5 l/.5|t/3 t/.5 d'/.5 r'/.5|d'/1.5 s/1.5 l/.5 s/.5 l/.5|s/3 d/.5 r/.5 m/.5|f/1.5 r/1.5 d/.75 r/.25 t,/.5|d/4.5",L:"-/4.5|C3+E3+G3/3 C3+F3+A3/1.5|C3+E3+G3/4.5|C3+E3+G3/1.5 B2+D3+G3/1.5 D3+F#3+A3/1.5|B2+D3+G3/3 C3+E3+G3/1.5|C3+E3+G3/3 C3+F3+A3/1.5|C3+E3+G3/4.5|C3+F3+A3/3 B2+D3+G3/1.5|C3+E3+G3/4.5|C3+E3+G3/3 C3+F3+A3/1.5|C3+E3+G3/4.5|C3+F3+A3/1.5 C3+E3+G3/1.5 D3+F#3+A3/1.5|B2+D3+G3/4.5|C3+E3+G3/3 C3+F3+A3/1.5|C3+E3+G3/4.5|C3+F3+A3/3 B2+D3+G3/1.5|C3+E3+G3/4.5"},
+bach:{n:'Prelude in C, opening (Bach)',b:4,bpm:66,R:pre.map(p=>p[1]+'|'+p[1]).join('|')+'|G4+C5+E5/4',L:pre.map(p=>p[0]+'|'+p[0]).join('|')+'|C4/4'}};
+// Each week: name, what you gain, song id, five days. Day: title, then steps "minutes~text~action".
+// Actions: p song hand speed | g game | j jam
+const WEEKS=[
+['Find your way around','Know every key by name and play a first tune',[
+['Make a sound you like','4~Sit so your elbows are level with the keys, wrists loose and fingers curved as if holding an orange. Fingers are numbered 1 (thumb) to 5 (little finger).','6~Hold the pedal on the right and play only black keys, slowly, anywhere. Nothing can clash. Jam with the loop.~j black','8~Black keys come in twos and threes. C is just left of every pair. Find every C on your piano, then play the finder game.~g keys'],
+['Mary, right hand','3~Thumb on middle C, one finger per white key up to G. Play 1-2-3-4-5-4-3-2-1 evenly, twice.','12~Learn the tune with your right hand. Say each note name aloud as you play.~p mary R 60','5~Play it from memory with your eyes off the screen. Mistakes are fine.'],
+['Keep a beat','4~Walk on the spot and count 1-2-3-4. Clap only on 1, then on 2 and 4.','6~Tap the patterns in the rhythm game.~g beat','10~Play Mary along with the click. Keep going after a mistake: the beat matters more.~p mary R 70'],
+['Left hand says hello','4~Left little finger on the C below middle C, thumb on G. Play 5-4-3-2-1-2-3-4-5.','8~Learn the two bass notes, C and G. Hold each for four beats.~p mary L 80','8~Now both hands, very slowly. If it falls apart, slow down again.~p mary B 50'],
+['First mini concert','5~Warm up: five fingers up and down, each hand, then together.','10~Play Mary along at a comfortable speed until you like it.~p mary B 70','5~Record yourself here and keep it. You will compare it in week 12.']]],
+['A melody people know','Play Ode to Joy with your right hand',[
+['Hear it, then find it','4~Listen twice and hum it. Notice it moves mostly by neighbouring notes.~p ode R 80','10~Learn the first two bars (eight notes), then the next two. Thumb on middle C.~p ode R 55','6~Copy notes by ear in the ear game.~g ear'],
+['The long-short bit','4~Clap "long, short, looong": it is the end of each line.','11~Play all of Ode to Joy. Lines one and two differ only at the end.~p ode R 65','5~Play it loud, then as softly as you can while every note still sounds.'],
+['Notes on paper','6~Written notes climb line, space, line, space. Middle C sits on its own small line below. Try the reading game.~g read','9~Play Ode with the click.~p ode R 75','5~Black-key jam: use only three notes, and leave gaps.~j black'],
+['Shape the sound','5~Play five notes smoothly, each joining the next (legato). Then short and bouncy (staccato).','10~Play Ode smoothly once, bouncy once, then choose what suits it.~p ode R 85','5~Finder game: try to beat your time.~g keys'],
+['Perform it','5~Warm up both hands with five-finger patterns.','10~Play along at full speed.~p ode R 100','5~Play it for someone, in person or on a call.']]],
+['Two hands together','Add a bass line under Ode to Joy',[
+['Meet the bass','5~Left little finger on C, thumb on G. Rock between them for a minute.','10~Left hand only while the app plays the tune: you are the bass player.~p ode L 70','5~Bass clef: the reading game now covers what you need for the right hand. Keep at it.~g read'],
+['Bar by bar','4~Tap both knees together on 1, then right knee alone on 2, 3, 4. That is the coordination you need.','12~Both hands, half speed. Repeat the first two bars before going on.~p ode B 45','4~Rhythm game.~g beat'],
+['Slow is fast','5~Play each hand once alone.','10~Both hands in Learn it. Look ahead to the next coloured keys.~p ode B 55','5~Reward: jam with the left hand holding one low black key.~j black'],
+['With the click','5~Five-finger patterns, hands together, moving the same direction.','10~Both hands with the beat. Leave notes out rather than stopping.~p ode B 65','5~Ear game.~g ear'],
+['Your first real piece','5~Play Mary with both hands. Notice how easy it has become.','10~Ode to Joy, both hands, as a performance.~p ode B 80','5~Record it. Write down one thing you like.']]],
+['Chords change everything','Play C, F and G chords and back up a song',[
+['Three-note chords','5~C chord: C, E, G with left fingers 5, 3, 1. Press together, relax, repeat eight times.','10~G chord here is B, D, G and F is C, F, A. Your hand barely moves. Switch C to G and C to F slowly.','5~Play the changes with the song.~p saints L 50'],
+['Saints, the tune','4~Find C, E, F, G with fingers 1, 3, 4, 5. That is the main call.','11~Learn the melody.~p saints R 60','5~Reading game.~g read'],
+['Be the band','5~Say the chord name before each change.','10~Left hand chords while the app plays the tune.~p saints L 75','5~Rhythm game.~g beat'],
+['Put them together','4~Play the chords alone once through.','12~Both hands. The tune rests on beat one while the chord lands: enjoy that gap.~p saints B 50','4~Ear game.~g ear'],
+['One-month concert','5~Warm up with chord changes C-F-G-C.','10~Saints with both hands.~p saints B 75','5~Play your three songs in a row without stopping. Record it.']]],
+['Waltz time','Feel three beats and play Amazing Grace',[
+['One-two-three','5~Count 1-2-3 and sway. Play a low C on 1 and the C chord on 2 and 3.','10~Learn the tune: it starts on G and A, then climbs. Use thumb on G, then move your hand to reach C, D, E, G.~p h361 R 55','5~Finder game.~g keys'],
+['The little turn','5~E-C is quick, then settles on E. Play it ten times, light and even.','10~Melody again, singing it as you play.~p h361 R 70','5~Ear game.~g ear'],
+['Waltz chords','8~Left hand: whole chords, once a bar.~p h361 L 80','7~Break each chord: bottom note, then the other two, then the other two.','5~Press the pedal just after each chord and lift it just as the next one lands. Listen for a clean change.'],
+['Both hands','5~Play the last line alone, both hands, slowly. Learning the end first helps.','11~Whole piece.~p h361 B 55','4~Reading game.~g read'],
+['Play it with feeling','5~Choose one phrase to play very softly.','10~Play along, with pedal.~p h361 B 80','5~Record two versions, one plain and one free. Which do you prefer?']]],
+['Blues week','Improvise over a 12-bar blues',[
+['The bass engine','4~Left hand: C with G, twice, then C with A, twice. Fingers 5 and 2, then 5 and 1.','11~Learn the 12-bar pattern: four bars of C, two F, two C, then G, F, C, G.~p blues L 55','5~Listen to the loop and count the bars aloud.~j blues'],
+['Five blue notes and one more','5~C, Eb, F, F#, G, Bb. That is the blues scale. Go up and down slowly.','8~Learn the riff.~p blues R 65','7~Jam with the highlighted keys. Try playing for two bars, resting for two.~j blues'],
+['Call and answer','4~Play the riff, then sing an answer. Now find your answer on the keys.','10~App plays bass, you play the riff and fill the gaps with your own ideas.~p blues R 80','6~Rhythm game.~g beat'],
+['Two hands, lazy swing','5~Bass alone until you can talk while playing it.','11~Both hands. Long-short, long-short.~p blues B 50','4~Ear game.~g ear'],
+['Halfway party','5~Warm up with the blues scale.','8~Play the full 12 bars.~p blues B 70','7~Improvise for five minutes. Record it: you are now making up music.~j blues']]],
+['Für Elise, right hand','Learn the famous opening',[
+['The wobble','5~E and D# side by side, fingers 5 and 4. Alternate gently, with loose wrists.','10~Learn the first nine notes only. Do not go further today.~p elise R 45','5~Blues jam to relax.~j blues'],
+['The answers','4~Play the wobble five times from memory.','11~Add the rising groups: C-E-A, then E-G#-B. They are broken chords.~p elise R 55','5~Reading game.~g read'],
+['Why it sounds sad','5~A, C, E is A minor. A, C#, E is A major. Play both and hear one note change the mood.','10~Right hand through to the end.~p elise R 65','5~Ear game.~g ear'],
+['Smooth it out','5~Play the opening with your eyes closed.','10~Play along. The app adds the left hand for you.~p elise R 75','5~Finder game, faster than last week.~g keys'],
+['Checkpoint','5~Warm up with A minor and E major, broken up and down.','10~Right hand as a performance.~p elise R 90','5~Replay your favourite earlier song.']]],
+['Für Elise, both hands','Pass a melody between your hands',[
+['Left-hand waves','5~A-E-A with fingers 5, 2, 1. The low note jumps, so look at it before you move.','10~Learn the left hand.~p elise L 60','5~Pedal: press on each low note, lift during the wobble.'],
+['The handover','5~The left hand plays three notes, then the right carries on. It is one line shared by two hands.','11~Both hands, slowly.~p elise B 40','4~Rhythm game.~g beat'],
+['Fix the hard bar','8~Find the bar that trips you. Play only that bar, seven times, slowly.','8~Then the whole thing.~p elise B 50','4~Black-key jam.~j black'],
+['Join it up','4~Hum the tune while playing only the left hand.','12~Both hands along with the beat.~p elise B 60','4~Reading game.~g read'],
+['Two-month concert','5~Warm up slowly.','10~Für Elise, both hands, with pedal.~p elise B 75','5~Record it and send it to someone who heard you in week 2.']]],
+['Pop pianist','Back up songs you love with four chords',[
+['The four chords','5~C, G, A minor, F. Right hand chords, left hand one low note each.','10~Learn the loop.~p pop B 50','5~Say the chord names while you play.'],
+['Find the groove','5~Right hand: play chords on every beat. Then only on 2 and 4.','10~Play along and keep it steady.~p pop B 75','5~Rhythm game: use a pattern you like in your chords.~g beat'],
+['Your song','5~Choose a song you love and search for its name plus "easy chords in C".','12~Play its chords slowly and sing over them. A rough version counts.','3~Write the chords on paper and leave it on the piano.'],
+['Change the key','6~G major has one black key, F#. Play G, D, E minor, C: the same loop, moved.','9~Play your song or the loop with broken chords instead of blocks.~p pop B 85','5~Ear game.~g ear'],
+['Sing-along night','4~Warm up with the loop.','10~Play your chosen song all the way through.','6~Invite someone to sing while you play.']]],
+['Six-eight sway','Play a five-note tune and make your own',[
+['Feel six','5~Count 1-2-3-4-5-6 and lean on 1 and 4. Tap the left hand on 1 and 4.','9~Learn the tune. It uses only C, D, E, G and A.~p hills R 55','6~Jam on the same five notes.~j sway'],
+['The rolling bass','4~Left hand: two notes a bar, low then high.','10~Bass while the app plays the tune.~p hills L 70','6~Make up a four-bar tune over the loop.~j sway'],
+['Bring a tune from home','10~Choose a Rwandan song you grew up with. Find its first line by ear, one note at a time.','5~Try the C, F and G chords under it. Keep the ones that sound right.','5~Ear game.~g ear'],
+['Hands together','5~Tap both rhythms on the piano lid.','10~Both hands.~p hills B 55','5~Rhythm game.~g beat'],
+['Your own piece','8~Take your best tune from the jam and give it a beginning, a middle and an end.','7~Play Hills at dusk at speed.~p hills B 80','5~Record your piece and give it a name.']]],
+['Canon','Play flowing music over eight chords',[
+['Eight chords','6~C, G, A minor, E minor, F, C, F, G. Play each one as a block.','9~Learn the left hand: low note, then the one above.~p canon L 60','5~Reading game.~g read'],
+['The slow tune','5~The first line walks down: E, D, C, B, A, G.','10~Right hand, both halves.~p canon R 65','5~Blues jam.~j blues'],
+['First half together','5~Left hand alone, steady as walking.','11~Both hands. Stop after four bars and repeat.~p canon B 45','4~Finder game.~g keys'],
+['Let it grow','4~Start soft and get gradually louder over eight bars.','12~All of it.~p canon B 60','4~Ear game.~g ear'],
+['Performance','5~Warm up with the eight chords.','10~Canon with pedal, changing it with each chord.~p canon B 80','5~Choose three pieces for next week’s concert.']]],
+['Your concert','Polish three pieces and play them for people',[
+['A gift from Bach','5~The whole piece is broken chords. Play the first four as blocks.','11~Learn the opening of the Prelude in C.~p bach B 45','4~Play through concert piece one.'],
+['Polish piece one','5~Bach again, slowly and evenly.~p bach B 55','10~Concert piece one: fix the two weakest bars, then play it whole.','5~Practise only its first and last bars. People remember those.'],
+['Polish pieces two and three','8~Piece two, whole. Note the weak bars and repeat those.','8~Piece three, the same way.','4~Jam for fun.~j sway'],
+['Dress rehearsal','5~Warm up calmly.','10~Play all three in order without stopping, whatever happens.','5~Bach to finish.~p bach B 70'],
+['Concert day','5~Warm up, breathe, and set the bench height.','10~Play your three pieces for family or friends, or record a video.','5~Listen to your recording from week 1. Then choose what to learn next.']]]];
+// Hymn step for each session, five per week. Numbers refer to Indirimbo zo Guhimbaza Imana.
+const HY=[["6~Hymn 15 has doh on C, so your book reads straight onto the white keys: d r m f s l t = C D E F G A B. Listen while following the sol-fa in the book.~p h15 R 70", "7~Hymn 15, first two lines, right hand. Little finger takes s. Slide the hand up for l and d’.~p h15 R 55", "6~Now the chorus (Gusubiramo). The last line is the hardest, so give it extra turns.~p h15 R 60", "6~Hymn 15, left hand: d, f and s only, held long, while the app plays the tune.~p h15 L 70", "7~Play hymn 15 with both hands, then sing the first verse from your book as you play the tune.~p h15 B 50"], ["5~Ode to joy is hymn 355 in your book. Find it, and follow the sol-fa top line as you listen.~p h355 R 80", "6~Sing d r m f s up and down while playing it. Then play the first line of hymn 355 from the book, not the screen.", "7~Hymn 355 has a third line you have not met: it starts on r and drops to low s.~p h355 R 55", "5~Sol-fa game: find the named sound when doh moves.~g sol", "6~All of hymn 355, right hand, at singing speed.~p h355 R 90"], ["5~Hymn 84 moves mostly by steps. Low marks under a letter (such as s with a small stroke) mean the octave below.~p h84 R 55", "6~Hymn 84, last two phrases. Pause a little at each held note, as a congregation does.~p h84 R 70", "6~Hymn 355, both hands, slowly.~p h355 B 45", "7~Hymn 84, left hand. This is the bass line printed in your book, one note per beat.~p h84 L 50", "6~Play hymn 355 with both hands as an opening song.~p h355 B 65"], ["6~Hymn 100, the tune. Notice line 2 repeats most of line 1, and so does line 4.~p h100 R 50", "6~Hymn 100, line 3 only, then join it to line 4.~p h100 R 60", "6~Hymn 100, chords. It needs only C, F and G: the three you learned this week.~p h100 L 65", "7~Hymn 100, both hands, first two lines.~p h100 B 45", "6~Accompany someone, or yourself, singing hymn 100.~p h100 B 65"], ["5~Amazing Grace is hymn 361. Compare the book’s sol-fa with what you play: s l d m.", "5~Sol-fa game.~g sol", "6~Play hymn 361 in its book key. Doh is F, so B becomes Bb. The shape stays the same.~p h361 R 55 k", "6~Hymn 100 again, so it stays fresh.~p h100 B 70", "6~Hymn 361, both hands, in the book key.~p h361 B 55 k"], ["6~Hymn 196 has a bouncing gospel beat. Learn the verse: mostly repeated s, l, and d.~p h196 R 55", "6~Hymn 196 chorus. Lean on the two long notes on m.~p h196 R 65", "7~Left hand for hymn 196: low note, chord, low note, chord. This pattern fits many lively hymns.~p h196 L 55", "6~Hymn 196, both hands, slowly.~p h196 B 45", "6~Play hymn 196 along and let the left hand drive it.~p h196 B 65"], ["6~Hymn 166 in three beats. The first and last lines are the same tune.~p h166 R 55", "6~Hymn 166, middle line: the same phrase twice. Play the second one softer.~p h166 R 65", "6~Hymn 166, chords, one a bar.~p h166 L 70", "6~Hymn 166, both hands.~p h166 B 50", "6~Hymn 166 in its book key, right hand. Doh is Bb.~p h166 R 65 k"], ["6~Hymn 200, the tune. It opens by climbing the chord: d d m m s s.~p h200 R 60", "6~Hymn 200, left hand: the bass from your book, simplified. Reach for the low notes early.~p h200 L 55", "7~Hymn 200, both hands, first line only, five times.~p h200 B 40", "6~Hymn 200, the whole hymn.~p h200 B 50", "6~Hymn 200 with pedal, changing it with each bass note.~p h200 B 70"], ["6~Hymn 65, the tune.~p h65 R 60", "6~Hymn 65, chords. Press on every beat, then only on 1 and 3.~p h65 L 70", "6~Hymn 65, both hands.~p h65 B 50", "7~Move hymn 65 to its book key. Doh is Ab, so use the coloured keys.~p h65 R 50 k", "6~Sing hymn 65 while playing only the left-hand chords. That is real accompaniment.~p h65 B 70"], ["6~Hymn 113 sways in six, like this week’s tune.~p h113 R 60", "6~Hymn 113, chorus. Take your time on the held notes.~p h113 R 65", "6~Hymn 113, chords, two in each bar.~p h113 L 65", "6~Hymn 113, both hands, gently.~p h113 B 50", "6~Hymn 113 again, with the left hand broken: low note, then the other two.~p h113 B 70"], ["6~Hymn 34, lines 1 and 2. Watch for fe (F#) at the end of line 2.~p h34 R 55", "6~Hymn 34, lines 3 and 4, up to the high r.~p h34 R 60", "7~Hymn 34, left hand. In the chorus it answers while the tune holds.~p h34 L 60", "6~Hymn 34, both hands.~p h34 B 50", "6~Hymn 34 with pedal: soft at the start, full in line 3.~p h34 B 70"], ["7~Hymn 41, the tune: a good closing hymn.~p h41 R 65", "7~Pick any hymn you love. In the Hymns tab, set its doh, then find the top line from your book by yourself.", "7~Hymn 41, both hands.~p h41 B 50", "7~Your chosen hymn again: add C, F and G chords (d, f and s) under it, by ear.", "7~End the concert with a hymn everyone can sing, such as 100, 41 or 355. Offer it for family worship this Sabbath.~p h41 B 75"]];
+WEEKS.forEach((W,w)=>W[2].forEach((D,d)=>{for(let i=1;i<D.length;i++)if(/\bRecord (it|yourself|your|two)|recording from week/.test(D[i])&&D[i].split('~').length<3)D[i]+='~r';D.push(HY[w][d])}));
+// number|title|English or French title|key of doh
+const INDEX=`1|Murinzi We, Vuz’ Impanda|WATCHMAN, BLOW THE GOSPEL TRUMPET|Bb
+2|Umwam’ Ageze Kw’ Irembo|THE COMING KING IS AT THE DOOR|G
+3|Nzabona Yesu|FACE TO FACE WITH CHRIST MY SAVIOR|Bb
+4|Har’ Amakuru Meza|HOW SWEET ARE THE TIDINGS|Eb
+5|Murinzi We Menyesh’ Igihe||Eb
+6|Mwebw’ Abera Mube Maso|WATCH, YE SAINTS|Db
+7|Ubwo Yes’ Azagaruka|WHEN HE COMETH|E
+8|Abarokots’ Ibyago Byo Hasi|WHEN THE TRUMPET|Ab
+9|Vuz’ Impanda Yumvikane Hose|LIFT UP THE TRUMPET|A
+10|Duhurire Ku Mugezi||Eb
+11|Mukiza Ngukurikire|I WILL FOLLOW THEE|Ab
+12|Har’ Isoko|THERE IS A FOUNTAIN|C
+13|Mwami Yesu Ndifuza K’ Umboneza|LORD JESUS, I LONG TO BE PERFECTLY WHOLE|A
+14|Mbeg’ Ukw’ Amaturo Aturwa Neza!|HERE THE PENNIES DROPPING|C
+15|Urukundo rwa Yesu|JESUS LOVES ME THIS I KNOW|C
+16|Mbonez’ Intoke Zanjye|I WASHED MY HANDS|Ab
+17|Njye Nsingiz’ Urukundo|TIS LOVE THAT MAKES US HAPPY|Bb
+18|Yemwe Ngabo Z’ Umwami|ONWARD CHRISTIAN SOLDIERS|E
+19|Ba Mas’ Udacumura|MY SOUL, BE ON THY GUARD|C
+20|Huguka Mutima Wanjye!||G
+21|Ndeger’ Umusaraba|I AM COMING TO THE CROSS|G
+22|Mwami Mp’ Umugisha Wawe|LORD, I HEAR|G
+23|Untambe Hejuru Mwuka Wera|HOVER O’ER ME, HOLY SPIRIT|G
+24|Ndagushak’ Iteka|I NEED THEE EVERY HOUR|Ab
+25|Yesu Nd’ Uwawe Nyakira|ALL TO JESUS I SURRENDER|
+26|Ubu Nj’ Uko Ndi|JUST AS I AM|Eb
+27|Dushim’ Imana|WE PRAISE THEE O GOD|G
+28|Shaka Gutungana|TAKE TIME TO BE HOLY|F
+29|Ungumane|ABIDE WITH ME|Eb
+30|Ngah’ Umuns’ Urakuze|DAY IS DYING IN THE WEST|Ab
+31|Mukiza We Niwe Mucyo Waka|SUN OF MY SOUL|F
+32|Yesu N’ Urutare Rwacu|THE LORD’S OUR ROCK|F
+33|Ndanezerwa Kw’ Anyobora|HE LEADETH ME|D
+34|Nimbon’ Amahoro|WHEN PEACE LIKE A RIVER|Db
+35|Nkund’ Ubucuti|WHAT A FELLOWSHIP|A
+36|Ni Wowe Nizeye|MY FAITH LOOKS UP TO THEE|Eb
+37|Nkuyoboke Mwami||G
+38|Unambe Ku Mana|FIRMLY STAND FOR GOD|Eb
+39|Nkomeze Njye Niringira|MY HOPE IS BUILT|G
+40|Tubane N’ Umwami|TRUST AND OBEY|F
+41|Yes’ Abe Hamwe Nawe Hose|GOD BE WITH YOU|Db
+42|Iyo Turi Kumwe N’ Inshuti|WITH FRIENDS ON EARTH|Bb
+43|Gupfa Twiringiye Yesu|ASLEEP IN JESUS|D
+44|Ibyo Nkora Nkiriho|MY SAVIOR FIRST OF ALL|Ab
+45|Umpe Bibiliya|GIVE ME THE BIBLE|Ab
+46|Jy’ Uhor’ Undinganirije|SING THEM OVER AGAIN|G
+47|Mpagaze Ku Nkengero Ya Yorodani|ON JORDAN’S STORMY BANKS|G
+48|Tuzishim’ Imirim’ Ishize|O THERE WILL BE JOY|C
+49|Ntabwo Ndatekereza|ONE SWEETLY SOLEMN THOUGHT|Bb
+50|Har’ Igihugu Cyiza Cyane|THERE IS A LAND|G
+51|Tubatirish’ Umwuka Wera|BAPTIZE US ANEW|Ab
+52|Ngwino Soko Y’ Umugisha|COME, THOU FOUNT|Eb
+53|Mwuka Wera Muyobozi|HOLY SPIRIT FAITHFUL GUIDE|G
+54|Harihw’ Icyo Nkwaka Mwami||Bb
+55|Har’ Ubwo Wasanze Yesu?||Ab
+56|Nahabiye Kure Y’ Imana|I’VE WONDERED FAR AWAY|A
+57|Bayoboke Nimurangurure|WHOSEVER HEARETH|D
+58|Jy’ Uganza Mwami W’ Iteka|ALL HAIL THE POWER|G
+59|Yesu Mukunzi Wanjye|JESUS LOVER OF MY SOUL|F
+60|Yesu Utunezeza Twese|JESUS, THOU JOY OF LOVING HEARTS|A
+61|Nkunda Kunguk’ Ibya Yesu|MORE ABOUT JESUS|Ab
+62|Yesu Ndagukunze Rwose|MY JESUS I LOVE THEE|F
+63|N’ Iki Cyankiz’ Ibyaha?||G
+64|S’ Uhagarikiy’ Ik’ Umutima?||Bb
+65|Nkunda Kwiringira Yesu|‘TIS SO SWEET TO TRUST IN JESUS|Ab
+66|Nshim’ Umunsi Nakwemeye||G
+67|Abatoni B’ Umwami|COME WE THAT LOVE THE LORD|G
+68|Naguzw’ Amaraso Y’ Intama|REDEEMED! HOW I LOVE TO PROCLAIM IT|A
+69|Tuzaramban’ Amazi Yera|WE WILL TARRY BY THE LIVING WATER|Eb
+70|Igihe Yes’ Azakorany’ Amoko|WHEN JESUS SHALL GATHER|F
+71|Sinita Ku Butunzi||Ab
+72|Har’ Imanz’ Ubu|THE JUDGMENT HAS SET|Eb
+73|Umwami Ni We Udutumira|CALLED TO THE FEAST|Eb
+74|Biba Mu Gitondo|SAWING IN THE MORNING|Ab
+75|Ni Ijwi Ry’ Umwungeri Numva|HARK TIS THE SHEPHERD’ S VOICE|Ab
+76|Kiz’ Abanyabyaha|RESCUE THE PERISHING|Bb
+77|Nkunda Kwogez’ Amagambo|I LOVE TO TELL THE STORY|Ab
+78|Tujye Dusabir’ Abazimiye|SEEKING THE LOST|Bb
+79|Imirim’ Irez’ Ahantu Hose|FAR AND NEAR THE FIELDS|Ab
+80|Dukoran’ Umwete|TO THE WORK|F
+81|Kor’ Ugifit’ Uburyo|WORK FOR THE NIGHT IS COMING|F
+82|Mu Gitondo Njya Ndirimba|LORD, IN THE MORNING|F
+83|Mwese Musingiz’ Umwami|O FOR A THOUSAND TONGUES|A
+84|Dushime Nyir’ Umugisha|PRAISE GOD FROM WHOM|G
+85|Nsingiz’ Imana Rurema|I SING THE MIGHTY POWER|A
+86|Muramy’ Umwami|O WORSHIP THE KING|A
+87|Data Tuj’ Ah’ Uri|FATHER WE COME TO THEE|
+88|Ntumpiteho Mukiza We|PASS ME NOT|Ab
+89|Gihe Cyiza Cyo Gusenga|SWEET HOUR OF PRAYER|B
+90|Imins’ Itandat’ Ishize|ANOTHER SIX DAYS WORK|Bb
+91|Wicogora Mur’ Iki Gihe|WATCH FOR THE TIME IS SHORT|F
+92|Wibuk’ Isabato|DON’T FORGET THE SABBATH|C
+93|N’ Umunsi Wera Wo Kuruhuka|O DAY OF REST AND GLADNESS|F
+94|Nkunda Guterana Kw’ Isabato|SWEET SABBATH SCHOOL|Eb
+95|Dukoze Gatandatu|SAFELY THROUGH ANOTHER WEEK|G
+96|Nshim’ Isabato Yera|WELCOME, WELCOME DAY OF REST|G
+97|Twumvis’ Inkuru Nziza|WE HAVE HEARD|G
+98|Ndagushaka Mukiza We|I MUST HAVE THE SAVIOR WITH ME|E
+99|Iyo Nibuts’ Umusarab’ Utangaza|WHEN I SURVEY THE WONDROUS CROSS|F
+100|Nta Nshuti Nziza Nka Yesu|WHAT A FRIEND WE HAVE IN JESUS|F
+101|Yesu Araguhamagara None|JESUS IS CALLING|C
+102|Hanze Har’ Umushyitsi|LET HIM IN|Db
+103|Ubyarw’ Ubwa Kabiri|YE MUST BE BORN AGAIN|Eb
+104|Mucunguzi Wanjye|COME, GREAT DELIVERER, COME|C
+105|Ashobora Gukiza|ABLE TO DELIVER|F
+106|Twubake Ku Rutare Rw’ Iteka|BUILD ON THE ROCK|Ab
+107|Menyesh’ Ibya Yesu Byose|TELL ME THE STORY OF JESUS|Eb
+108|Yes’ Umwungeri Mwiza|LOVINGLY, TENDERLY CALLING|Eb
+109|Naratuwe Mu Gipimo|WEIGHED AND WANTING|F
+110|Wumv’ Amagambo Y’ Umukiza|BLESSED ARE THEY THAT DO|A
+111|Nta Nshuti Nziz’ Ihwanye Na Yesu|NO, NOT ONE|F
+112|Kurabukw’ Umusaraba Wawe|LIFE IN A LOOK|Ab
+113|Yesu Araguhamagaran’ Ituza|SOFTLY AND TENDERLY|Ab
+114|Har’ Irembo Ryuguruye|THE GATE AJAR FOR ME|C
+115|Umukiz’ Ageze Hafi|THE GREAT PHYSICIAN|Eb
+116|Ntacyo Wasigiye Yesu|NOTHING FOR JESUS|D
+117|Mwami Ndumv’ Ijwi Ryawe|I HEAR THE WELCOME VOICE|Eb
+118|Ndumv’ Umukiz’ Ambwira|JESUS PAID IT ALL|Eb
+119|Harihw’ Isokw’ Itukura|THE CLEANSING WAVE|Eb
+120|Data Ndambuy’ Amaboko|I DO BELIEVE|G
+121|Nzasingiz’ Urukundo Rwa Yesu|I WILL SING OF JESUS’S LOVE|Bb
+122|Nyigiza Hafi|NEARER, STILL NEARER|Db
+123|Har’ Izina Rihebuje|THE HOLIEST NAME|F
+124|Yesu Gusa|NOT I, BUT CHRIST|Eb
+125|Nk’ Ukw’ Izuba Rituvira|SUNLIGHT IN THE HEART|A
+126|Njya Nkunda Kuririmb’ Indirimbo|I HAVE A SONG I LOVE TO SING|G
+127|Iman’ Ikund’ Utunyoni|HE LOVES ME TOO|F
+128|N’ Igihe Cyo Gusenga|BLESSED HOUR OF PRAYER|Eb
+129|Yesu Waduhay’ Isezerano|JESUS COME AND BLESS US|Ab
+130|Nd’ Uwawe, Mwami|I AM THINE, O LORD|Ab
+131|Ndusheho Gusa Nawe|MORE LIKE JESUS|F
+132|Yesu, Unkomereze Ku Musaraba|NEARER THE CROSS|F
+133|Nyemerera Ngendane Nawe|O LET ME WALK WITH THEE|Ab
+134|Icyampa Nkarangurura|WONDERFUL LOVE OF JESUS|C
+135|Mwami Nzi Kw’ Ari We Nkunda|I LOVE THEE BETTER|C
+136|Ahw’ Azanyobora Hose|I REMEMBER CALVARY|Eb
+137|Isi Ndayihararutse, Mpisemo Yesu|TAKE THE WORLD, BUT GIVE ME JESUS|F
+138|Mwami Wanjye, Nyakira|TAKE MY LIFE AND LET IT BE|D
+139|Nabony’ Inshut’ Ihebuje|I’VE FOUND A FRIEND|A
+140|Numvise Yesu Ambwira Ati|THE VOICE OF JESUS|D
+141|Mwami Mb’ Uwawe Maramaje|I WOULD BE, DEAR SAVIOUR, WHOLLY THINE|Ab
+142|Mbeg’ Umuns’ Urush’ Indi Kwera||Eb
+143|Udusezeresh’ Umugisha Wawe|LORD, DISMISS US|E
+144|Mukiza, Ndamaramaje|HIGHER GROUND|Ab
+145|Ntushak’ Urwitwazo|ASK NOT TO BE EXCUSED|E
+146|Yesu Mwami W’Abami|LIVE OUT THY LIFE WITHIN ME|Eb
+147|Data Mwiza, Nyigiza Hafi|DRAW ME CLOSER TO THEE|A
+148|Aho Njyanye Na Yesu|ANYWHERE WITH JESUS|D
+149|Nshuti Jy’ Ugendera Mu Mucyo|WALK IN THE LIGHT|D
+150|Mbes’ Abasaruzi Bari He?||G
+151|Ngamij’ Iby’ Igihugu Cy’ Igikundiro|WILL THERE BE ANY STARS|A
+152|Ngwino Yesu|SPEAK TO MY SOUL|Eb
+153|Mwami, Sinsabir’ Iby’ Ejo|JUST FOR TODAY|G
+154|Murinzi We, Ngaho Mbwira|WATCHMAN, TELL ME|G
+155|Aho Nzahamagarwa Hose|I’LL GO WHERE YOU WANT ME TO GO|F
+156|Amagambo Y’ Umujinya|ANGRY WORDS! OH, LET THEM NEVER|Eb
+157|N’ Igihe Cy’ Isarura|HARVEST TIME|Eb
+158|Isarura Ry’ Isi Riregereje|HASTEN ON, GLAD DAY|Eb
+159|Nyabun’ Uburyo Ngukennye!|HOW MUCH I NEED THEE|G
+160|Icyampa Nkab’ Uwawe|KEPT FOR JESUS|Eb
+161|Mfit’ Inshuti Y’ Ukuri|I HAVE A FRIEND SO PRECIOUS|F
+162|Umukiz’ Aranyobora|ALL THE WAY|Ab
+163|Yes’ Arahamagar’ Ati:|HARK! THE VOICE OF JESUS CALLING|D
+164|Nicay’ Imbere Ya Yesu|AT THE FEET OF JESUS|F
+165|Ndagukunda, Mwami|I LOVE THEE|Eb
+166|Ayi Rutare Rw’ Imana|ROCK OF AGES|Bb
+167|Mwa Bera B’ Umwami|HOW FIRM A FOUNDATION|G
+168|Uwiteka Ni We Mwungeri Wanjye|THE LORD IS MY SHEPHERD|G
+169|Wa Muragwa We|HEIR OF THE KINGDOM|Bb
+170|Mwami Mana Yanjye|MY MAKER AND MY KING|D
+171|Murinzi We W’ i Siyoni|WHAT OF THE NIGHT|D
+172|Ngabo, Muhaguruke|STAND UP! STAND UP FOR JESUS|Bb
+173|Icyampa Nkizera Rwose|O FOR A FAITH|Ab
+174|Hahirw’ Ufit’ Ibyiringiro|HOW CHEERING|E
+175|Nyagasani, Turakwiragije|SAVIOR LIKE A SHEPHERD|Eb
+176|Ibyiringiro Dufite|THERE IS A BLESSED HOPE|F
+177|Mu Gihugu Cy’ Ibyiza|IN THE LAND OF FADELESS DAY|Eb
+178|Ahar’ Azaza Umusek’ Utambitse|CHRIST RETURNETH|D
+179|Mbes’ Uzaba Witeguye?|BEHOLD THE BRIDEGROOM|A
+180|Ntituz’ Umunsi|WE KNOW NOT THE HOUR|C
+181|Ntituz’ Igihe Azazira|WAITING AND WATCHING|Eb
+182|Umunsi W’ Ihumur’ Uregereje|GLEAMS OF THE GOLDEN MORNING|Gb
+183|Yesu Yadusezeraniy’ Ati:|SWEET PROMISE IS GIVEN|G
+184|Mwese, Nimuvuz’ Impundu|JOY TO THE WORLD|D
+185|Mbese Ko Tujya Tuvuga|WE SPEAK OF THE REALMS|G
+186|Data Mwiza Tugarutse Kugushengerera|AGAIN WE MEET|F
+187|Mwam’ Ubwo Tukigushengereye|OUR PARTING HYMN|Ab
+188|N’ Ubwo Nsazwe N’ Ibyaha|CHIEF OF SINNERS|Ab
+189|Twabuze Gakondo Mur’ Iyi Si|NO ABIDING CITY HERE|G
+190|Mw’ Ijuru No Mw’ Isi Yose|PRECIOUS NAME|Ab
+191|Ngiz’ Amahirwe Nd’ Uwa Yesu|BLESSED ASSURANCE|G
+192|Reba Yesu Ku Musaraba|GLORY TO HIS NAME|Ab
+193|Mbes’ Urumv’ Ushaka Gutunganira Yesu?|HIS WAY WITH THEE|G
+194|I Muhira Hahirwa|LOVE AT HOME|Ab
+195|Icyamp’ Umuriro Waka||Bb
+196|Mbes’ Urashaka Kunesh’ Ibyaha?|THERE IS A POWER IN THE BLOOD|Bb
+197|Yesu Naz’ Umwijim’ Uzahunga|THERE WILL BE NO DARK VALLEY|F
+198|Yesu Ni We Nshut’ Ihebuje|THE BEST FRIEND IS JESUS|G
+199|Imana Ihimbarizw’ Ibyo Yakoze|TO GOD BE THE GLORY|Ab
+200|Ur’ Uwera Wera|HOLY, HOLY, HOLY|E
+201|Uhoraho Nyobora|GUIDE ME, O THOU GREAT|G
+202|Urugo Runezerewe|HAPPY THE HOME|G
+203|Munsi Y’ Amababa Ye|UNDER HIS WINGS|Db
+204|Mwami, Umurab’ Urakaze!||C
+205|Nkweguriy’ Ubugingo Bwanjye|TAKE MY LIFE AND LET IT BE|F
+206|Abazacungurwa Bazaririmba|THEY SING A NEW SONG|C
+207|Ku Musozi Kure|THE OLD RUGGED CROSS|Bb
+208|Yes’ Umukiza Yari Mu Gituro!||C
+209|Ahar’ Uburuhukiro|NEAR TO THE HEART OF GOD|Db
+210|Iteraniro Ry’ Abera|TEN THOUSAND TIMES TEN THOUSAND|C
+211|Nimwuname Imbere Ya Yehova|BEFORE JEHOVAH’S AWFUL THRONE|D
+212|Mb’ Uwawe, Mwami|HAVE THINE OWN WAY, LORD|Eb
+213|Mutuze|BE SILENT, BE SILENT|Bb
+214|Mbes’ Ushaka Guhirwa?||D
+215|Rangurur’ Indirimbo|WAKE THE SONG|Ab
+216|Nshikamye Ku Masezerano|STANDING ON THE PROMISES|Bb
+217|Niba Mvug’ Ijambo Rito|IF ANY LITTLE WORD OF MINE|G
+218|Umwami Yesu Yikorer’ Umusaraba?||G
+219|Umwami Yesu Yazutse|CHRIST THE LORD RISEN TODAY|C
+220|Mbese Yesu Ajy’ Anyitaho?||C
+221|Hanga Amaso Umukiza|TURN YOUR EYES UPON JESUS|F
+222|Mfasha Ngo Ndusheho|MORE LOVE TO THEE, O CHRIST|G
+223|Yes’ Aje Yasanga Twiteguye?||Bb
+224|Izuba Nirirenga|WE’LL MEET EACH OTHER THERE|Eb
+225|Narebye Yesu|I LOOKED TO JESUS|Eb
+226|Ntugire Icy’ Utinya|NE CRAINS RIEN, JE T’AIME|C
+227|Mbeg’ Inteko!||C
+228|Umutima Wanjye Wari Wihebye|HE BROUGHT ME OUT|Eb
+229|Ibihe By’ Imibabaro|BURDENS ARE LIFTED AT CALVARY|F
+230|Wibuk’ Imigisha Wahawe|COUNT YOUR BLESSINGS|Eb
+231|Mana Data, Ushobora Byose|GOD OF OUR FATHERS WHOSE ALMIGHTY HAND|Eb
+232|Urukundo Rw’ Umukiza|MY SAVIOR’S LOVE|Db
+233|Amarembo Niyugururwa|WHEN THE BEAUTIFUL GATES UNFOLD|G
+234|Nind’ Uzagera Mu Rurembo?||F
+235|Ngufitiy’ Ubutumwa|LOOK AND LIVE|G
+236|Ndi Mu Murima Njyenyine|IN THE GARDEN|Ab
+237|Ntabwo Ndamenya|I KNOW WHOM I HAVE BELIEVED|D
+238|Nguhay’ Umwanya|ROOM FOR THEE|F
+239|Mucunguzi Wanjye||Eb
+240|Uko Ndushaho Kumukorera|THE LONGER I SERVE HIM|Ab
+241|Nabonye Kuza Kwa Yesu|MINE EYES HAVE SEEN THE GLORY|C
+242|Mbeg’ Umunsi Mwiza!|OH! QUEL BEAU JOUR|Ab
+243|Nimutyo Turirimban’ Umunezero|IN A LITTLE WHILE WE’RE GOING HOME|F
+244|Muze Dusingiz’ Umwami|COME, BLESS THE LORD YE PEOPLE|G
+245|Ahw’ Umukiza Anyobora|WHERE MY SAVIOR LEADS|G
+246|Twumvire Mwami|HEAR OUR PRAYER O LORD|D
+247|Nzinutsw’ Ibyo Mw’ Isi|FADE, FADE EACH EARTHLY JOY|Eb
+248|Mutima Wanjye Ucururuke||F
+249|Ikuzo Ni Iryawe!||Bb
+250|Umukiza Ni W’ Unyobora|JESUS, SAVIOR, PILOT ME|Bb
+251|Yesu Araduhamagara!||Ab
+252|Nimucane Amatabaza|LET EVERY LAMP BE BURNING|Eb
+253|Ujy’ Uvug’ Ibya Yesu|NOW JUST A WORD FOR JESUS|D
+254|Ushimirw’ Ibyiza Byose|GLORIOUS THINGS OF THEE ARE SPOKEN|F
+255|Mbes’ Aho Tuzahurira Ku Cyambu?||
+256|Abatuye Mw’ Isi Mwese|ALL PEOPLE THAT ON EARTH|G
+257|Yesu Mucunguzi Wanjye|O JESUS MY REDEEMER|G
+258|Yasezeranye Kuduh’ Imvura|SHOWERS OF BLESSING|Ab
+259|Inkomangiro Yawe Yafata?|WILL YOUR ENCHOR HOLD|F
+260|Nta Rindi Zina Nka Yesu|THERE’S NO OTHER NAME LIKE JESUS|F
+261|Singizwa Yesu|A TOI LA GLOIRE|E
+262|Nyir’ Impuhwe Nyinshi|MISERICORDE INSONDABLE|C
+263|Bazany’ Amaturo Yabo|THEY BROUGHT THEIR GIFTS TO JESUS|F
+264|Ari Hafi Kuza|IL VA BIENTOT VENIR|D
+265|Ndakwifuza Yesu Mwiza|I NEED THEE PRECIOUS JESUS|F
+266|Iby’ Ushaka Nibibeho|THY WILL BE DONE|Ab
+267|Haba Ubwo Umwijima Ubudika|THE ROCK THAT IS HIGHER|Ab
+268|Nimusingize Umukiza|LIFT HIM UP|Eb
+269|Hari Igihugu Kibamo Umucyo|THE BRIGHT FOR EVERMORE|Bb
+270|Nyobora Mwami Wanjye|LEAD ME, SAVIOR|Db
+271|Mbese Ngend’ Imbokoboko?||D
+272|Umwana W’ Imana|LE FILS DE DIEU|D
+273|Yesu Ntabwo Yakwanga|JESUS WILL NOT CAST YOU OUT|Bb
+274|Uhoraho Iyo Nitegereje|HOW GREAT THOU ART|Bb
+275|Nzasa Na Yesu|I WOULD BE LIKE JESUS|G
+276|Iyi Si Ni Iya Data|THIS IS MY FATHER’S WORLD|D
+277|Duhaguruke|LEVONS - NOUS|Bb
+278|Bona N’ Ubwo Ngoswe N’ Ibicu|JESUS ONLY|Ab
+279|Intama Mirongo Cyenda N’ Icyenda|THE NINETY AND NINE|Ab
+280|Mu Gihugu Cyiza Twasezeraniwe||Bb
+281|Wiringir’ Umwam’ Imana|PUT YOUR TRUST IN GOD|Ab
+282|Habuka Wa Mpabe We|CLOSE THY HEART NO MORE|Ab
+283|Yesu Ndagutakambiye|TAKE ME AS I AM|Eb
+284|Yesu Ni Umukiza Wanjye|A WONDERFUL SAVIOR IS JESUS MY LORD|D
+285|Isi Ni Iy’ Uhoraho|THE WHOLE WIDE WORLD FOR JESUS|D
+286|Yesu Arakomang’ Ubu||F
+287|Nimushimir’ Imbabazi Za Yesu|IF GOD BE FOR US|G
+288|Har’ Ijwi Rihamagara|SEND THE LIGHT|Ab
+289|Mutim’ Ufit’ Intege Nke|WAIT, AND MURMUR NOT|C
+290|Ubugingo Bw’ Abantu|FLITTING AWAY|A
+291|Ndabatuwe Sinkibabaye|JESUS, I COME|A
+292|Ni Wowe Gusa|ONLY THEE|Bb
+293|Munsi Mwiza Wejejwe|HOLY DAY, JEHOVAH’S REST|G
+294|Gitare Kirekire|O SAFE TO THE ROCK|Eb
+295|Mpisemo Umukiza Yesu|I’ D RATHER HAVE JESUS|C
+296|Amahoro masa||Ab
+297|Yesu Ni We Niringira|JESUS, MON ESPERANCE|D
+298|Igitekerezo Cyiza|THE SWEET STORY OF OLD|Eb
+299|Urukundo Yes’ Ankunda|MORE THAN TONGUE CAN TELL|G
+300|Umwami Arakomanga|THE LORD IS AT THE DOOR|C
+301|Reka Yesu Yinjire Mu Mutima Wawe|LET JESUS COME INTO YOUR HEART|Ab
+302|Umunsi W’ Umuzuko|THE DAY OF RESURRECTION|D
+303|Ntukumvir’ Umubi|YIELD NOT TO TEMPTATION|Bb
+304|Nzabana N’ Umwami||Ab
+305|Mwami Yesu Mugenga|FAIREST LORD JESUS|Eb
+306|Umwami Arahamagara|THE SAVIOR IS CALLING|Ab
+307|Urukundo Rw’ Imana Yacu|THE LOVE OF GOD|Eb
+308|Umukiza Aragutegereje|THE SAVIOUR IS WAITING|F
+309|Ubutumwa Bw’ Ubuntu|THE GOSPEL OF THY GRACE|G
+310|Hariho Uburuhukiro Muri Paradizo|THERE IS A PARADISE OF REST|Eb
+311|Mukristo Ube Maso|WATCH AND PRAY|Eb
+312|Mbese Wahereye Ryari?||Ab
+313|Igihe Cyo Kugaruka K’ Umwami|TIS ALMOST TIME FOR THE LORD TO COME|Eb
+314|Ye Byose Biba Byiza|OUI, TOUT EST BIEN|
+315|Harih’ Umunt’ Umwe|THERE WAS ONE WHO WAS WILLING|F
+316|Yesu Araje|JESUS IS COMING|Bb
+317|Mfite Umukiza||F
+318|Ngwin’ Umukiz’ Aragushaka|COME TO THE SAVIOR, HEAR HIS LOVING VOICE|Bb
+319|Isengesho Ryanjye||G
+320|Bibiliya Ibumburiw’ Isi|AN OPEN BIBLE FOR THE WORLD|Bb
+321|Reb’ Ibimenyetso|LOOK FOR THE WAY MARKS|G
+322|Uwiteka N’ Umwungeri Wanjye|THE LORD’S MY SHEPHERD|F
+323|Nari Nararohamye Mu Byaha|LOVE LIFTED ME|Bb
+324|Mbega Igitambo!||G
+325|Impanda Iravuze|LA TROMPETTE A RETENTI|C
+326|Dufit’ Ibyiringiro|WE HAVE THIS HOPE|Ab
+327|Nkunda Igitabo Cyera|I LOVE THE SACRED BOOK|Eb
+328|Ku Musaraba|AT THE CROSS|E
+329|Mana Yac’ Ur’ Umufasha|OUR HELP IN AGES PAST|C
+330|Ntabaza Yesu Iyo Mbabaye|I MUST TELL JESUS|D
+331|Mwuka Wera|SWEET, SWEET SPIRIT|F
+332|Nzabon’ Umwami|I SHALL SEE THE KING|Ab
+333|Icyampa Kugendana N’ Imana|O FOR A CLOSER WALK|G
+334|Nimumenyesh’ Abantu Bose|HAIL HIM THE KING OF GLORY|Ab
+335|Nejejwe N’ Iri Turo|C’ EST MON JOYEUX SERVICE|Eb
+336|Dusingiz’ Uwiteka|LET US WITH A GLADSOME MIND|G
+337|Kuber’ Iki Utindiganya?||
+338|Ku Rutare Har’ Isoko|THE SMITTEN ROCK|A
+339|Ineza N’ Imbabazi|SURELY GOODNESS AND MERCY|Eb
+340|Mur’ Iyi Si|PEACE, PERFECT PEACE|C
+341|Yesu Niw’ Ujy’ Unyobora|JESUS IS MY SHEPHERD|G
+342|Mukiza Wanjye Nyobora|ANYWHERE MY SAVIOR LEAD|Bb
+343|Shimwa Ntama Y’ Imana|WORTHY, WORTHY, IS THE LAMB|D
+344|Nzahimbaza Imana|LORD, WITH GLOWING HEART I’D PRAISE THEE|G
+345|Yesu Araguhamagara!|WHILE JESUS WHISPERS TO YOU|F
+346|Ndi Mu Maboko Akiza|THE HALLOW OF GOD’S HAND|C
+347|Manyur’ Umutsima|BREAK THOU THE BREAD OF LIFE|Eb
+348|Nakurikiye Yesu|SUIVRE JESUS|Ab
+349|Nabony’ Umuntu Unaniwe|I SAW ONE WEARY|Ab
+350|Mugenzi Komera|O BROTHER, BE FAITHFUL|Ab
+351|Umunsi Mwiza Uri Bugufi|THERE WAITS A BETTER DAY|Ab
+352|Nitugera Mw’ Ijuru|WHEN WE ALL GET IN HEAVEN|Bb
+353|Mu Maboko Ya Yesu|SAFE IN THE ARMS OF JESUS|G
+354|Mbe! Basare Tugashya|MATELOTS EN VOYAGE|D
+355|Turakuramya Mana|JOYFUL; JOYFUL WE ADORE THEE|G
+356|Nkomoko Y’ Ibyiza Bidateka|Ô TOI DONT LES BIENFAITS|Ab
+357|Ndishimye Pe! Yes’ Arankunda|I’M SO GLAD THAT OUR FATHER|G
+358|Yesu Yarampinduye Rwose!|JESUS CHANGED MY LIFE|G
+359|Umucyo Uva Mw’ Ijuru|COMME UN PHARE SUR LA PLAGE|Bb
+360|Wisubika Kwihana Nshuti|ALMOST PERSUADED|G
+361|Ubuntu Butangaje!|AMAZING GRACE|F
+362|N’ Umutima Utuje|MON ÂME EN SILENCE|D
+363|Yesu Mu Bugingo Bwanjye|ALL THAT THRILLS MY SOUL|Bb
+364|Nyir’ Ukwiringirwa Mana|GREAT IS THY FAITHFULNESS|Db
+365|Dor’ Umwami Yes’ Araje||D
+366|Isoko Itemba|FLOWING EVER FLOWING|Bb
+367|Kubw’ Ijambo Ryawe|THANKS FOR THE BIBLE|G
+368|Kwizera Kwanjye|MY FAITH HAS FOUND A RESTING PLACE|G
+369|Ibyaha Byanjye Mbihaye Yesu|I LAY MY SINS ON JESUS|E
+370|Twegerej’ Igihe|A FEW MORE YEARS SHALL ROLL|G
+371|Nagiriw’ Ubuntu|MARVELOUS GRACE|G
+372|Kwa Kwizera Kw’ Abakurambere|FAITH OF OUR FATHERS|G
+373|Tur’ Abagenzi|DE CANAAN QUAND VERRONS - NOUS|A
+374|Duhimbaz’ Imana Y’ Abrahamu|THE GOD OF ABRAHAM PRAISE|G
+375|Mbeg’ Urukundo!|O PERFECT LOVE|Eb
+376|Isabato Yera, Munsi W’ Uwiteka|THY HOLY SABBATH LORD|F
+377|Shuri ry’ Isabato Nkunda|Ô CHÈRE ÉCOLE DU SABBAT|Ab
+378|Mwami Ha Umugisha Uru Rugo|SUR CES ÉPOUX, SEIGNEUR|C
+379|Mbeg’ Umunsi Mwiza!|HOW SWEET THE LIGHT|Ab
+380|Umunsi W’ Isabat’ Uragarutse|AGAIN THE DAY RETURNS|Eb
+381|Mwami Nyir’ Isabato|LORD OF THE SABBATH|G
+382|Umubano Uba Mwiza|QU’ ELLE EST DOUCE L’ HARMONIE|C
+383|Mu Gihe Ntugarijwe||F
+384|Inyungu N’ Ibyubahiro||Eb
+385|Munsi Mwiza W’ Umunezero|O DAY OF REST AND GLADNESS|Ab
+386|Ibyaremwe Byose|LET ALL THINGS NOW LIVING|F
+387|Iyo Ngukoreye Yesu|QU’ IL FAIT BON À TON SERVICE|Eb
+388|Gihome Kidukingira|A MIGHTY FORTRESS|C
+389|Ukomere Ub’ Intwari|STAND LIKE THE BRAVE|G
+390|Mbes’ Aho Tuzahurira Ku Cyambu? (B)||C
+391|Data Umv’ Isengesho Ryacu|ALMIGHTY FATHER|G
+392|Ducan’ Amatara Yacu||A
+393|Bana, Nimwitonde|ENFANTS, SOYEZ SAGES|G
+394|Gupfa Ni Ibitotsi||C
+395|Hagarara Kigabo Nka Daniel|STANDING BY A PURPOSE TRUE|Ab
+396|Ngwino Mwuka Wera We!|HOLY SPIRIT, FAITHFUL GUIDE|G
+397|Har’ Igihe Ntegereje|SANS ATTENDRE|G
+398|Uwiteka Ari Mu Rusengero|THE LORD IS IN HIS HOLY TEMPLE|Db
+399|Yesu Nikoreye Umusaraba|JESUS I MY CROSS HAVE TAKEN|A
+400|Mwami Nje Ngusanga|JE M’ APPROCHE DE TOI|G
+401|Uko Duteraniye Hamwe|WE GATHER TOGETHER|C
+402|Mfat’ Ikiganza|TAKE MY HAND, PRECIOUS LORD|Ab
+403|Mwami Wanjye Nyakira|LORD, ACCEPT ME|E
+404|Mucunguzi Mwiza|BLESSED REDEEMER|D
+405|Mpa Umugisha Waw’ Ubu|BLESS ME NOW|F
+406|Kuba Mu Maboko Yawe|CASTING ALL YOUR CARE UPON HIM|Ab
+407|Mwibur’ Ibyiringiro|COMFORT YE ONE ANOTHER|Ab
+408|Dushim’ Umwam’ Imana|PRAISE TO THE LORD|F
+409|Nimuze Kwa Yes’ Arabakunda|VENEZ AU SAUVEUR|Bb
+410|Iby’ Imana Ikora|GOD MOVES IN A MYSTERIOUS WAY|Eb
+411|Nkeneye Umukiza|I WILL EARLY SEEK THE SAVIOUR|Ab
+412|Abarembejwe N’ Ibyaha|ONLY TRUST HIM|G
+413|Ngwino Hafi Y’ Umusaraba|VIENS À LA CROIX|Ab
+414|Wari Aho Babamby’ Umwami Wanjye?||Eb
+415|Nimuzan’ Icyacumi|BRING YE ALL THE TITHES|F
+416|Hirya No Hino Har’ Umukumbi|LONG UPON THE MOUNTAINS|F
+417|Tur’ Abasirikari Mu Ngabo Za Yesu||G
+418|N’ Iki Cyatuma Tumwirengagiza?||Eb
+419|Inanga Z’ Izahabu Ziracurangwa|GOLDEN HARPS ARE SOUNDING|A
+420|Yesu Ngwino Ubane N’ Itorero Ryawe|JESUS, WITH THY CHURCH ABIDE|D
+421|Duhimbaze Yesu||G
+422|Ukw’ Ibihe Bigenda Bihita|DAY BY DAY|D
+423|Mfit’ Umukiza N’ Inshut’ Inkunda|SI VOUS SAVIEZ|G
+424|Urukundo Rwawe Mana|LORD GOD, YOUR LOVE HAS CALLED US HERE|D
+425|Ni Mutyo Turirimbe…||G
+426|Har’ Urukundo Rutangaje|PERFECT LOVE|G
+427|Icyampa Igihe Kikihuta Bwangu|WE’ LL WORK TILL JESUS COMES|F
+428|Haguruka, Haguruka|LEVE – TOI, LEVE - TOI|D
+429|Intekerezo Zanjye Zibera Mw’ Ijuru|PLUS HAUT QUE L’AZUR DES CIEUX|D
+430|Nabara Nte Uburyo Yesu Yapfuye?|I CAN NOT TELL WHY|C
+431|Twese Hamwe|FRERES, APPROCHONS - NOUS|Bb
+432|Duhore Twishimye|ALWAYS CHEERFUL|E
+433|Nyenyeri Yo Mu Ruturuturu|BRILLANTE ETOILE|G
+434|Bakristo Twite Ku Batishoboye|THE NEEDY POOR|C
+435|Agira Neza|HIS LOVING KINDNESS|G
+436|Yewe Nzimizi We, Garuka|RETURN, O WANDERER|Bb
+437|Ntabwo Nzakureka|I WILL NEVER LEAVE THEE|Eb
+438|Hano Mur’ Iyi Si Sihw’ Iwacu|I’M BUT A STRANGER HERE|G
+439|Ubugingo Bwanjye Buratakamba||Db
+440|Mutima Wanjye Singiza Imana|PRAISE, MY SOUL, THE KING OF HEAVEN|D
+441|Namaramaje Gutaha|JE SUIS SCELLE POUR LA GLOIRE|G
+442|Ugururira Yesu|OPEN WIDE THE DOOR|Db
+443|Nshuti Zanjye Munsabire|I NEED THE PRAYERS|C
+444|Har’ Icyo Nsobanukiwe|SOMETHING EVERY HEART IS LOVING|G
+445|Bigiye Gusobanuka|SOME TIME WE’LL UNDERSTAND|Ab
+446|Mwami W’ Amahanga Yose|LORD OF ALL NATIONS|C
+447|Nimuze Dushim’ Uwiteka|LET US WITH A GLADSOME MIND|Bb
+448|Ninde Utegek’ Izuba|QUI DIT AU SOLEIL|F
+449|Dusingize Yesu Nyir’ Ukunesha|CHANTONS LA VICTOIRE|C
+450|Kera Ntabwo Nagutekerezaga|ONCE MORE AT REST|G
+451|Kwibera Hafi Ya Yesu|I WOULD DRAW NEARER TO JESUS|Bb
+452|Mbeg’ Umuns’ Utey’ Ubwuzu|WHAT A DAY THAT WILL BE|Ab
+453|Senga|WHISPER A PRAYER|G
+454|Iyo Ngenda Mba Ndi Kumwe N’ Imana|MY GOD AND I|C
+455|Ndumv’ Ijwi Rinyongorera|WHISPERING HOPE|C
+456|Yes’ Arankunda||G
+457|Nd’ Umugenzi Mur’ Iyi Si|PÈLERIN SUR CETTE TERRE|C
+458|Wafashe Kamere Yanjye||G
+459|Ndi Umukristo Ucumbitse Mur’ Iyi Si|POUR MOI CHRÉTIEN|F
+460|Wow’ Uruhijwe N’ Iby’ Isi||G
+461|Nyongerera Kwizera|OUI, JÉSUS C’EST VERS TOI|Ab
+462|Impano Y’ Ijuru|DON DU CIEL|Bb
+463|Wikwishimira Kunyura Inzira Mbi|LA ROUTE EST GLISSANTE|E
+464|Icyampa Ngahora Hafi Y’ Imana|O, COULD I FIND FROM TODAY|C
+465|Reb’ Umutim’ Ubabaye||G
+466|Umusaruro Uratubutse||A
+467|Turi Ab’ Umwami Yesu|NOUS SOMMES AU SEIGNEUR|C
+468|Tang’ Ubuto Bwawe|GIVE THY YOUTH TO GOD|G
+469|Turakuramya||Bb
+470|Nta Ntwaro Dawidi Yajyanye|DAVID N’ AVAIT RIEN QUE SA FRONDE|Bb
+471|Yes’ Uradukunda!||G
+472|Nje Kugushima|EVEN SONG|F
+473|Indirimbo N’ Amasengesho Byacu||Db
+474|Urukundo rwa Kristo|L’ AMOUR DE JÉSUS - CHRIST|A
+475|Twererez’ Umusaraba Mwiza|LIFT HIGH THE CROSS|C
+476|Dor’ Umwami Yes’ Araje|LO! HE COMES|D
+477|Umunsi Ku Wundi|JOUR APRÈS JOUR|F
+478|Mu Gihe Itorero|OH! PENDANT QUE POUR EUX|Bb
+479|Umwami W’ I Siyoni|THE LORD IN ZION REIGNETH|D
+480|Tweze Mwami Yesu|LORD, MAKE US MORE HOLY|Eb
+481|Singizwa Data|PRAISE YE FATHER|Ab
+482|Mwam’ Ushobora Byose|COME, THOU ALMIGHTY KING|F
+483|Nd’ Umukozi Mutoya|ME VOICI, JEUNE OUVRIER|D
+484|Basirikare Ba Yesu||F
+485|Kwizera Gutum’ Inkike||E
+486|Bivuge Ku Musozi|GO TELL IT ON THE MOUNTAIN|F
+487|Yes’ Adusaba Kub’ Urumuri|LIKE A LITTLE CANDLE|Eb
+488|Mwami Yesu Nshimishwa|SEIGNEUR, MON ÂME SOUPIRE|A
+489|Kiruhuko Cyiza|REPOS SI DOUX|Eb
+490|Nd’ Umwana W’ Umwami|A CHILD OF THE KING|Eb
+491|Tuzabon’ Imana Mw’ Ijuru|COMTEMPLER MON DIEU|A
+492|Twinjire Mw’ Ishuri|ENTRONS À L’ ÉCOLE|G
+493|Uwiteka Mana, Data Mukiza|ETERNEL DIEU, MON SAUVEUR|F
+494|Igihe Yesu Azahamagara Intore Ze|WHAT A MEETING THAT WILL BE|C
+495|Ntabwo Nzaguhāna|I WILL NEVER LEAVE THEE|Eb
+496|Ndakwihaye|JE SUIS À TOI|G
+497|Nzogera Murangurure|CLOCHES, SONNEZ L’ÉVANGILE|F
+498|Muze Dusingiz’ Umwami Wacu||Ab
+499|Duhimbaze Yes’ Umucunguzi!||Ab
+500|Ku Marembo Y’ Ijuru|THE EASTERN GATE|Ab`.split('\n').map(l=>l.split('|'));
+// Optional second hymn, one per week (0 = none). Not needed to complete a session.
+const MORE=[0,7,184,40,89,144,88,4,40,191,89,191],MOREHOW=['R 55','R 70','L 60','B 45','B 65'];
+// One YouTube tutorial per session: video id, title. They open on YouTube.
+const VID=[[["Pt0pfQLPAyg", "First piano lesson for adult beginners: naming the keys"], ["w4zxqRNTPb0", "Piano finger numbers, left and right hand"], ["bWOGg5G8zPQ", "Piano basics, music letters and finger numbers"], ["GSzatP2DLHU", "How to play tonic sol-fa music on the piano, part 1"], ["fk3p6N0Iez4", "10 hymns in tonic sol-fa"]], [["iOKvPHULjsU", "Ode to Joy, right hand only, with notes and fingering"], ["35CKJAbMwdA", "Quick and easy: Ode to Joy, right hand only"], ["jPSbBrCXMzE", "Lesson 1: read notes and rhythms for the right hand"], ["GSzatP2DLHU", "How to play tonic sol-fa music on the piano, part 1"], ["35CKJAbMwdA", "Quick and easy: Ode to Joy, right hand only"]], [["OL6WjT2eges", "How to play with two hands: 11 easy exercises"], ["CAeq494P5dM", "Playing with both hands: 3 simple coordination exercises"], ["tCKlxRksyvo", "Super easy piano for beginners: Ode to Joy"], ["VIJH3kLOBcQ", "Easy hack for using both hands together"], ["tCKlxRksyvo", "Super easy piano for beginners: Ode to Joy"]], [["ZW7A3YR74kA", "When the Saints, left-hand chords (Hoffman Academy)"], ["I_k-9HiWANE", "When the Saints Go Marching In, easy tutorial"], ["r-ba-V3-D0Y", "When the Saints with your left hand"], ["j6SYAkpWyqM", "When the Saints: play along, hands together"], ["WW_q3_E9ykU", "Top 3 easy hymn tutorials for adult beginners"]], [["u5kiR3_vbwk", "Amazing Grace, easy slow one-hand tutorial"], ["99AeOXUJ9kI", "Amazing Grace, easy tutorial, one hand"], ["Z12rbIuChJk", "Amazing Grace: chords and melody"], ["zAcxnsyLFbc", "Amazing Grace for beginners, both hands"], ["L1bdF_0FAPY", "Three ways to simplify church hymns for beginners"]], [["Fyl0y2FQsVo", "How to play the 12-bar blues on piano, easy"], ["nkiI-jr-Hf0", "The C blues scale"], ["vHjnn3ql08c", "Beginner blues: play your first 12-bar blues"], ["p5SDOs-7jss", "Blues piano for beginners: easy 12-bar tutorial"], ["RAosCn7Ty04", "Gospel praise piano for beginners"]], [["I2FcmZApkv4", "Für Elise, right hand, easy and slow"], ["I2FcmZApkv4", "Für Elise, right hand, easy and slow"], ["Svqdh0vEshg", "Für Elise, slow practice, hands separately"], ["027VKn4OKmI", "Für Elise for beginners, slow"], ["027VKn4OKmI", "Für Elise for beginners, slow"]], [["Ph3CSfMD3wY", "Für Elise: right hand, left hand, then both"], ["Ph3CSfMD3wY", "Für Elise: right hand, left hand, then both"], ["E8WUqhI2Dpg", "Für Elise, both hands, levels 1 to 3 with slow versions"], ["E8WUqhI2Dpg", "Für Elise, both hands, levels 1 to 3 with slow versions"], ["RlJkVL5cxso", "Für Elise tutorial with a slow both-hands section"]], [["ayI5ZH1Iuxs", "4 chords, hundreds of songs (C G Am F)"], ["15MaAJi0xno", "Learn 4 easy piano chords and play 100 songs"], ["0uM4KetRh4I", "Learn 4 chords and play 10 songs"], ["GUqAJN_Zwgw", "Play songs you love with 4 chords"], ["H_ThwfRz61g", "How to play the four chord song, easy"]], [["USaaAkR-Few", "How to understand and count 6/8 time on the piano"], ["2r-H-vrj8aE", "Using the left hand in worship songs"], ["fk3p6N0Iez4", "10 hymns in tonic sol-fa"], ["kxXBjZKNWys", "I Must Tell Jesus: a simple 6/8 hymn"], ["gNWmvxas17A", "Try this 6/8 worship piano rhythm"]], [["k9mLhW7NbPo", "Canon in C, slow, with finger placement"], ["z-Ab8YDMFfA", "Easy Pachelbel Canon in C tutorial"], ["3DJaAx_7bVg", "Pachelbel’s Canon, easy beginner version"], ["k9mLhW7NbPo", "Canon in C, slow, with finger placement"], ["0kh-i4kVcac", "Canon in C major, simple version"]], [["DVKtrSdsyUQ", "Bach Prelude in C major, slow and easy"], ["y7RJp9RFlz8", "Bach Prelude in C major, line by line"], ["675yhlV0Zi4", "Start with these 5 hymns"], ["DVKtrSdsyUQ", "Bach Prelude in C major, slow and easy"], ["xd1WOkI-2ds", "A gospel piano intro that works on any hymn"]]];
+const SONGOF=['mary','ode','ode','saints','h361','blues','elise','elise','pop','hills','canon','bach'];
+{
+// ---------- Helpers ----------
+const $=i=>document.getElementById(i),PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11},NM=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'],nm=m=>NM[m%12],black=m=>[1,3,6,8,10].includes(m%12);
+const midi=(s,o)=>12*(o+1)+PC[s[0]]+(s.includes('#')?1:s.slice(1).includes('b')?-1:0);
+const SF=['d','de','r','re','m','f','fe','s','se','l','ta','t'],FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+function parse(str,h,up=0){let t=0,o=4,out=[];for(const k of str.split(/[\s|]+/)){if(!k)continue;const [a,d]=k.split('/'),b=+(d||1);if(a!='-')for(const n of a.split('+')){const f=n.match(/^(de|re|fe|se|ta|[drmfslt])([',]*)$/);if(f){out.push({m:60+up+SF.indexOf(f[1])+12*([...f[2]].reduce((a,c)=>a+(c=="'"?1:-1),0)),t,d:b,h});continue}const q=n.match(/\d/);if(q)o=+q[0];out.push({m:midi(n,o),t,d:b,h})}t+=b}return{out,len:t}}
+for(const s of Object.values(SONGS)){const r=parse(s.R,'R',s.o),l=parse(s.L,'L');s.notes=[...r.out,...l.out].sort((a,b)=>a.t-b.t||a.m-b.m);if(s.fR)s.fR.split(' ').forEach((f,i)=>r.out[i].f=+f);s.len=Math.max(r.len,l.len);s.lens=[r.len,l.len]}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>ymd(new Date);
+// ---------- Saved progress: newest change to each item wins ----------
+let S={done:{},best:{},days:{},ch:{},got:{},miss:{},nm:{}},db=null,ready=false,tm;
+const merge=o=>{for(const k in o?.done||{})if(Math.abs(o.done[k])>Math.abs(S.done[k]||0))S.done[k]=o.done[k];for(const k in o?.best||{})S.best[k]=Math.max(S.best[k]||0,o.best[k]);Object.assign(S.days,o?.days||{});for(const k in o?.ch||{})if(!S.ch[k]||o.ch[k]?.done)S.ch[k]=o.ch[k];for(const k in o?.got||{})if(!S.got[k])S.got[k]=o.got[k];for(const f of['miss','nm'])for(const k in o?.[f]||{})if(!(S[f][k]?.t>=o[f][k].t))S[f][k]={...o[f][k]}};
+try{merge(JSON.parse(localStorage.getItem('piano12')||'{}'))}catch{}
+function save(){try{localStorage.setItem('piano12',JSON.stringify(S))}catch{}if(ready){clearTimeout(tm);tm=setTimeout(()=>db.doc('progress/main').set(JSON.parse(JSON.stringify(S))).catch(()=>{}),600)}}
+(async()=>{try{db=await HOME.use('db');if(!db)return;const r=await db.doc('progress/main').get();if(r.exists)merge(r.data());else if(r.metadata?.fromCache)return;ready=true;save();navigator.storage?.persist?.().catch(()=>{});cur=pick();award(true);drawAll()}catch{}})();
+const practised=()=>{S.days[today()]=1};
+// ---------- Stars, runs of days, cheers ----------
+const stars=p=>p>=95?3:p>=80?2:p>=50?1:0,starTxt=n=>'★'.repeat(n)+'☆'.repeat(3-n),any=a=>a[Math.floor(Math.random()*a.length)];
+const dnum=s=>Math.round(new Date(s+'T12:00').getTime()/864e5);
+function streaks(){const D=Object.keys(S.days).map(dnum).sort((a,b)=>a-b);let best=0,run=0,prev=null;for(const d of D){run=prev!=null&&d-prev==1?run+1:1;prev=d;best=Math.max(best,run)}return{now:prev!=null&&dnum(today())-prev<=1?run:0,best}}
+const allStars=()=>Object.entries(S.best).reduce((a,[k,p])=>a+(SONGS[k.slice(0,-1)]&&'RLB'.includes(k.slice(-1))||['gkeys','gread','gsol','gear','gbeat'].includes(k)?stars(p):0),0);
+const cheer=p=>any(p>=95?['Beautiful.','That was clean.','Brilliant playing.','Your hands know this now.']:p>=80?['Nicely done.','Strong work.','That is sounding like music.']:p>=50?['Good effort, it is coming together.','Getting there.','Every run makes the next one easier.']:['Every run teaches your fingers something.','That is how everyone starts.','Slow and steady wins here.']);
+// ---------- Sound ----------
+let ac,out,mute=0;
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createDynamicsCompressor();out.connect(ac.destination)}if(ac.state!='running')ac.resume().catch(()=>{});return ac}
+let live=[];
+function tone(m,t,d,v=.25){const f=440*2**((m-69)/12),g=ac.createGain(),end=t+Math.max(.25,d)+.35;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(v*.35,t+.35);g.gain.exponentialRampToValueAtTime(.0008,end);g.connect(out);[1,.45,.22,.1].forEach((a,i)=>{const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=f*(i+1)*(1+i*i*.0003);q.gain.value=a;o.connect(q);q.connect(g);o.start(t);o.stop(end);live.push(o);o.onended=()=>{live=live.filter(x=>x!=o)}})}
+function click(t,hi){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=hi?1500:1000;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(out);o.start(t);o.stop(t+.06);live.push(o)}
+function hush(){for(const o of live)try{o.stop()}catch{}live=[]}
+// ---------- Keyboard ----------
+function board(el,lo,hi,hit,lab){while(black(lo))lo--;while(black(hi))hi++;const wh=[];for(let m=lo;m<=hi;m++)if(!black(m))wh.push(m);const w=100/wh.length,K={},pos={};let i=0;el.innerHTML='';
+for(let m=lo;m<=hi;m++){const b=document.createElement('button'),bl=black(m);b.className=bl?'bk':'wk';const x=bl?i*w-w*.31:i*w,ww=bl?w*.62:w;if(!bl)i++;b.style.left=x+'%';b.style.width=ww+'%';pos[m]=[x/100,ww/100];b.setAttribute('aria-label',nm(m)+(Math.floor(m/12)-1));b.textContent=lab(m,wh.length)||'';b.addEventListener('pointerdown',e=>{e.preventDefault();hit(m)});b.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&!e.repeat){e.preventDefault();hit(m)}});el.append(b);K[m]=b}return{K,pos,n:wh.length}}
+const flash=(b,c)=>{if(!b)return;b.classList.add(c);setTimeout(()=>b.classList.remove(c),260)};
+// Shows a key in colour with its name for a moment
+const mark=(b,c,t)=>{if(!b)return;b.dataset.l??=b.textContent;b.textContent=t;b.classList.remove('ok','no');b.classList.add(c);clearTimeout(b.mk);b.mk=setTimeout(()=>{b.classList.remove(c);b.textContent=b.dataset.l},1600)};
+// ---------- Practice stage ----------
+let tr=0,keyOn=false,sol=false,full=[],song='mary',hand='R',spd=60,B,notes=[],groups=[],run=null,beat=0,gi=0,got=new Set,miss=0,raf=0;
+const cv=$('lane'),cx=cv.getContext('2d'),say=t=>$('msg').textContent=t;
+const offs=k=>{const p=FL.indexOf(k);return p>6?p-12:p},nn=m=>sol?SF[(m-tr+120)%12]:tr&&/b|F/.test(SONGS[song].key)?FL[m%12]:nm(m);
+// A unit is one bar, counted from the pickup if there is one. part = the units being repeated.
+let part=null,reps=0,loopTo=0,auto=false;
+const p0of=q=>{const t=q.notes[0].t;return t>0&&t<q.b?t:0},unitsOf=q=>Math.ceil((q.len-p0of(q))/q.b-.01),unitAt=t=>{const q=SONGS[song];return Math.min(unitsOf(q)-1,Math.max(0,Math.floor((t-p0of(q))/q.b+.01)))};
+const from=()=>part?p0of(SONGS[song])+part.a*SONGS[song].b:0,till=()=>part?Math.min(SONGS[song].len,p0of(SONGS[song])+(part.z+1)*SONGS[song].b):SONGS[song].len;
+function setSpd(v){spd=v;$('spd').value=v;$('spdv').textContent=v+'%'}
+function partMenu(){const N=unitsOf(SONGS[song]),L=[];for(let a=0;a<N;a+=4)L.push([a,Math.min(N-1,a+3)]);if(L.length>1&&L.at(-1)[1]==L.at(-1)[0]){L.pop();L.at(-1)[1]=N-1}const v=part?part.a+'-'+part.z:'',std=L.some(x=>x.join('-')==v);
+$('part').innerHTML='<option value="">Whole piece</option>'+L.map(x=>`<option value="${x.join('-')}">Repeat bars ${x[0]+1} to ${x[1]+1}</option>`).join('')+'<option value="own">Choose bars</option>';$('part').value=!part?'':std&&!part.own?v:'own';$('own').hidden=!part||(std&&!part.own);
+const o=i=>Array.from({length:N},(_,k)=>`<option value="${k}"${k==i?' selected':''}>${k+1}</option>`).join('');$('ba').innerHTML=o(part?.a??0);$('bz').innerHTML=o(part?.z??Math.min(1,N-1))}
+function load(id,h,s,k=false,pt=null){stop();song=id;hand=h;spd=s;part=pt;reps=0;const q=SONGS[id];keyOn=!!k&&!!q.key;tr=keyOn?offs(q.key):0;full=q.notes.map(n=>({...n,m:n.m+tr}));$('keyb').hidden=!q.key||q.key=='C';$('keyb').textContent=keyOn?`Doh is ${q.key}`:'Doh is C';$('keyb').setAttribute('aria-pressed',keyOn);const mine=full.filter(n=>h=='B'||n.h==h);notes=mine.filter(n=>n.t>=from()-.01&&n.t<till()-.01);let rest=false;if(!notes.length){part=null;notes=mine;rest=true}partMenu();layout();groups=[];for(const n of notes){const g=groups.at(-1);if(g&&Math.abs(g.t-n.t)<.01)g.n.push(n);else groups.push({t:n.t,n:[n]})}
+const ms=notes.map(n=>n.m);let lo=Math.min(...ms),hi=Math.max(...ms);while(hi-lo<14){hi++;if(hi-lo<14&&lo>48)lo--}
+B=board($('kb'),lo,hi,m=>{audio();tone(m,ac.currentTime,.4);mute=ac.currentTime+1;input(m)},(m,n)=>{const f=finger(m);return black(m)?(tr&&n<12&&SF[(m-tr+120)%12].length==1?nn(m):''):n>17?((m-(sol?tr:0))%12?'':sol?'d':'C'):(f?f+'\n':'')+nn(m)});
+$('song').value=id;$('spd').value=s;$('spdv').textContent=s+'%';for(const b of $('hands').children)b.setAttribute('aria-pressed',b.dataset.h==h);beat=from();idle();if(rest)say('That hand only rests in those bars, so here is the whole piece.');draw()}
+// Finger for a note: written for it, or worked out from a five-finger position
+function finger(m,n){const q=SONGS[song];if(n?.f)return n.f;if(tr||(!q.pos&&!q.posL))return'';if(q.posL)return hand!='R'&&(!n||n.h=='L')&&[48,50,52,53,55].includes(m)?5-[48,50,52,53,55].indexOf(m):'';const i=[0,2,4,5,7].indexOf(m-60);if(hand!='L'&&i>=0)return i+1;const j=[0,2,4,5,7].indexOf(m-48);return hand!='R'&&j>=0&&song!='saints'?5-j:''}
+function idle(){const b=S.best[song+hand];say(b?`Your best on this hand: ${b}% ${starTxt(stars(b))}.`:(SONGS[song].pos||SONGS[song].fR)&&hand=='R'?'Finger numbers show as you play. Press Listen first, then Learn it.':'Press Listen first, then Learn it.')}
+function draw(){drawSheet();const w=cv.clientWidth,h=cv.clientHeight,r=devicePixelRatio||1;if(!w)return;if(cv.width!=Math.round(w*r)||cv.height!=Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,w,h);const sc=h/6,q=SONGS[song];
+for(const m in B.pos)if(m%12==0||m%12==5){cx.fillStyle='#ffffff1c';cx.fillRect(B.pos[m][0]*w,0,1,h)}
+for(let b=Math.ceil(beat/q.b)*q.b;b<beat+6;b+=q.b){cx.fillStyle='#ffffff40';cx.fillRect(0,h-(b-beat)*sc,w,1)}
+cx.font='700 13px Figtree,sans-serif';cx.textAlign='center';
+for(const n of notes){const y=h-(n.t-beat)*sc,nh=Math.max(8,n.d*sc-4);if(y<0||y-nh>h)continue;const [x,ww]=B.pos[n.m],pw=Math.max(5,ww*w-3);cx.fillStyle=n.ok?'#7be0a0':n.h=='R'?'#ffcf3f':'#a9dcff';cx.beginPath();cx.roundRect?cx.roundRect(x*w+1.5,y-nh,pw,nh,5):cx.rect(x*w+1.5,y-nh,pw,nh);cx.fill();if(pw>15&&nh>17){cx.fillStyle='#1d1014';cx.fillText(nn(n.m),x*w+1.5+pw/2,y-6)}}}
+function lit(list){for(const m in B.K){const b=B.K[m];b.classList.remove('R','L');if(b.dataset.o!=null){b.textContent=b.dataset.o;delete b.dataset.o}}for(const n of list){const b=B.K[n.m];if(!b)continue;b.classList.add(n.h);if(n.f&&B.n<18){b.dataset.o=b.textContent;b.textContent=n.f+'\n'+nn(n.m)}}}
+function stop(){cancelAnimationFrame(raf);clearTimeout(loopTo);if(run)hush();run=null;for(const n of notes)n.ok=0;if(B)lit([])}
+function learn(){stop();stopGame();run={k:'learn',combo:0,sl:new Set};gi=0;miss=0;got.clear();beat=groups[0].t;ask()}
+function ask(){const g=groups[gi];lit(g.n.filter(n=>!got.has(n)));say('Play '+g.n.filter(n=>!got.has(n)).map(n=>{const f=finger(n.m,n);return nn(n.m)+(sol?` (${keyOn&&/b|F/.test(SONGS[song].key)?FL[n.m%12]:nm(n.m)})`:'')+(f?` (finger ${f})`:'')}).join(' + ')+`   ·   ${gi+1} of ${groups.length}${run.combo>=3?`   ·   ${run.combo} in a row`:''}`);cancelAnimationFrame(raf);const go=()=>{beat+=(g.t-beat)*.25;if(Math.abs(g.t-beat)<.01)beat=g.t;draw();if(beat!=g.t)raf=requestAnimationFrame(go)};go()}
+// loose = heard by microphone: octave is ignored and one note of a chord is enough
+function input(m,loose){if(!run)return;const same=n=>loose?n.m%12==m%12:n.m==m;
+if(run.k=='learn'){const g=groups[gi],pool=loose&&hand=='B'&&g.n.some(n=>n.h=='R')?g.n.filter(n=>n.h=='R'):g.n,n=pool.find(n=>!got.has(n)&&same(n));if(!n){if(!loose||!pool.some(same)){miss++;run.combo=0;run.sl.add(unitAt(g.t));flash(B.K[m],'no')}return}flash(B.K[n.m],'ok');got.add(n);n.ok=1;if(loose)g.n.forEach(x=>{got.add(x);x.ok=1});
+if(got.size>=g.n.length){got.clear();gi++;run.combo++;if(gi>=groups.length){const p=Math.round(100*groups.length/(groups.length+miss));finish(p,`You reached the end with ${miss} wrong ${miss==1?'note':'notes'}.`);return}}ask()}
+else if(run.k=='along'){const b=now()-.05,n=notes.find(n=>!n.ok&&same(n)&&Math.abs(n.t-b)<.4);if(n){n.ok=1;if(loose)for(const x of notes)if(x.t==n.t)x.ok=1;flash(B.K[n.m],'ok')}else flash(B.K[m],'no')}}
+// Trouble spots: slips are counted per bar and fade when the bar is played cleanly
+function spots(sl){const t=Date.now(),q=SONGS[song],a=part?part.a:0,z=part?part.z:unitsOf(q)-1;for(let u=a;u<=z;u++){const k=song+hand+':'+u,o=S.miss[k]?.c||0,c=sl.has(u)?Math.min(9,o+1):Math.max(0,o-2);if(c!=o)S.miss[k]={c,t}}}
+const again=(k,ms=1700)=>{loopTo=setTimeout(()=>k=='learn'?learn():play('along'),ms)};
+function finish(p,t){const k0=run.k,sl=run.sl;spots(sl);stop();beat=from();draw();const ok=p>=90,n=stars(p);practised();
+if(!part){const k=song+hand,o=S.best[k]||0,nb=p>o&&o;S.best[k]=Math.max(o,p);save();say(`${t} Score ${p}% ${starTxt(n)}${nb?', a new best':''}. ${cheer(p)} ${p>=90?'Raise the speed or add the other hand.':'Go again a little slower, or repeat only the hard bars.'}`);if(n==3||nb)party();opts();checkCh('p',song,hand,p);award()}
+else{save();if(!(auto&&k0=='along')){reps=ok?reps+1:0;if(reps>=3){reps=0;for(let u=part.a;u<=part.z;u++)if(S.miss[song+hand+':'+u])S.miss[song+hand+':'+u]={c:0,t:Date.now()};save();say('Three clean runs in a row. You have this part. Choose the next bars, or the whole piece.');party()}else{say(`Score ${p}%. Clean runs in a row: ${reps} of 3. Again in a moment, or press Stop.`);again(k0)}}}
+if(auto&&k0=='along'){if(ok&&spd>=100){say(`${p}% at full speed. This one is yours!`);party()}else{const v=ok?Math.min(100,spd+5):p<60?Math.max(40,spd-5):spd,w=v>spd?`Up to ${v}%`:v<spd?`Down to ${v}%`:`Staying at ${v}%`;setSpd(v);say(`${p}%. ${w}. Again in a moment, or press Stop.`);again(k0,2200)}}
+drawToday()}
+const now=()=>(ac.currentTime-run.t0)*run.r;
+function play(k){stop();stopGame();audio();const q=SONGS[song],r=q.bpm*spd/100/60,lead=k=='along'?q.b:.3,A=from(),Z=till();run={k,r,t0:ac.currentTime+.15+(lead-A)/r,i:0,c:A-lead,sl:new Set};const src=k=='listen'?notes:hand=='B'?[]:full.filter(n=>n.h!=hand&&n.t>=A-.01&&n.t<Z-.01);say(k=='listen'?'Listen and watch the keys.':hand=='B'?'Count in, then play both hands.':'Count in, then play. The app plays the other hand.');
+const go=()=>{if(!run)return;beat=now();const ah=beat+.25*r;while(run.i<src.length&&src[run.i].t<ah){const n=src[run.i++];tone(n.m,Math.max(ac.currentTime,run.t0+n.t/r),n.d/r*.9,k=='listen'?.25:.13)}
+if(k=='along')while(run.c<ah&&run.c<Z){click(Math.max(ac.currentTime,run.t0+run.c/r),Math.abs(run.c%q.b)<.01);run.c+=q.p||1}
+lit(notes.filter(n=>n.t<=beat&&beat<n.t+n.d*.9));draw();if(beat>Z+.3){const h=notes.filter(n=>n.ok).length;if(k=='along'&&h)for(const n of notes)if(!n.ok)run.sl.add(unitAt(n.t));if(k=='along'&&h)finish(Math.round(100*h/notes.length),`You caught ${h} of ${notes.length} notes.`);else{stop();beat=from();draw();if(k=='along'&&part){practised();save();say('Again in a moment, or press Stop. For a score, turn on Hear my piano.');again(k)}else if(k=='along'){practised();save();say('Done. If that felt easy, raise the speed. If you got lost, drop it by 10%.')}else say('Your turn: press Learn it.')}return}raf=requestAnimationFrame(go)};go()}
+function opts(){const st=k=>Math.max(...['R','L','B'].map(h=>stars(S.best[k+h]||0))),opt=f=>Object.entries(SONGS).filter(([,s])=>!!s.hy==f).map(([k,s])=>`<option value="${k}">${s.n}${st(k)?'  '+'★'.repeat(st(k)):''}</option>`).join('');$('song').innerHTML=`<optgroup label="Hymns">${opt(true)}</optgroup><optgroup label="Other pieces">${opt(false)}</optgroup>`;$('song').value=song}opts();
+$('solb').onclick=()=>{sol=!sol;$('solb').setAttribute('aria-pressed',sol);load(song,hand,spd,keyOn,part)};$('keyb').onclick=()=>load(song,hand,spd,!keyOn,part);
+$('song').onchange=e=>{load(e.target.value,hand,spd);if(SONGS[song].hy&&!sol)$('solb').click()};$('hands').onclick=e=>{const h=e.target.dataset.h;if(h)load(song,h,spd,keyOn,part)};$('spd').oninput=e=>{spd=+e.target.value;$('spdv').textContent=spd+'%';if(run&&run.k!='learn'){stop();beat=from();draw();say('Speed changed. Press play again.')}};
+$('listen').onclick=()=>play('listen');$('along').onclick=()=>play('along');$('learn').onclick=()=>{audio();learn()};$('stop').onclick=()=>{stop();reps=0;beat=from();draw();idle()};
+$('part').onchange=e=>{const v=e.target.value,[a,z]=v.split('-').map(Number);load(song,hand,spd,keyOn,!v?null:v=='own'?{a:part?.a??0,z:part?.z??Math.min(1,unitsOf(SONGS[song])-1),own:1}:{a,z});if(part)say('Press Learn it or Play along. These bars repeat until you play them cleanly three times.')};
+$('ba').onchange=$('bz').onchange=()=>{const a=+$('ba').value,z=+$('bz').value;load(song,hand,spd,keyOn,{a:Math.min(a,z),z:Math.max(a,z),own:1})};
+$('auto').onclick=()=>{auto=!auto;$('auto').setAttribute('aria-pressed',auto);if(auto&&spd>60)setSpd(60);say(auto?'Press Play along. Each clean run goes 5% faster, up to full speed. It needs Hear my piano or taps on the screen.':'Automatic speed-up is off.')};
+let vw='fall';try{vw=localStorage.getItem('piano12v')||vw}catch{}
+function setView(v){vw=['fall','sheet','both'].includes(v)?v:'fall';$('vw').value=vw;$('sheet').hidden=vw=='fall';cv.hidden=vw=='sheet';try{localStorage.setItem('piano12v',vw)}catch{}if(B)draw()}
+$('vw').onchange=e=>setView(e.target.value);setView(vw);document.fonts?.load?.('40px "Noto Music"','\u{1D11E}').then(()=>B&&draw()).catch(()=>{});
+// ---------- Sheet music ----------
+// Built from the same notes. Steps count staff positions: C4 = 35. A quarter note is one beat.
+const sh=$('sheet'),sx=sh.getContext('2d'),SIG={C:0,G:1,D:2,A:3,E:4,B:5,F:-1,Bb:-2,Eb:-3,Ab:-4,Db:-5,Gb:-6},MF='"Noto Music","Apple Symbols","Segoe UI Symbol",FreeSerif,"DejaVu Sans",serif';
+let score=null;
+function layout(){const q=SONGS[song],key=keyOn?q.key:'C',n=SIG[key],sig=Array(7).fill(0);(n>0?[3,0,4,1,5,2,6].slice(0,n):[6,2,5,1,4,0,3].slice(0,-n)).forEach(l=>sig[l]=n>0?1:-1);let li='CDEFGAB'.indexOf(key[0]);if(tr<0)li-=7;
+const deg=[0,0,1,1,2,3,3,4,4,5,6,6],ac=[0,1,0,1,0,0,1,0,1,0,-1,0],at=m=>{const m0=m-tr,x=m0%12;let d=deg[x],a=ac[x];if(song=='blues'&&x==3){d=2;a=-1}const st=7*Math.floor(m0/12)+d+li;return{st,a:sig[(st%7+7)%7]+a}};
+const cut=(t,d)=>{const o=[];while(d>.02){let rm=q.b-(t%q.b);if(rm<.02)rm=q.b;const x=Math.min(d,rm),v=[4,3,2,1.5,1,.75,.67,.5,.33,.25].find(v=>v<=x+.02)||x;o.push({t,v});t+=v;d-=v}return o};
+score={key,n,H:{}};for(const h of hand=='B'?['R','L']:[hand]){const G=[],E=[];for(const n of full)if(n.h==h){const g=G.at(-1);if(g&&Math.abs(g.t-n.t)<.01)g.ns.push(n);else G.push({t:n.t,d:n.d,ns:[n]})}
+let t=0;for(const g of G){if(g.t-t>.05)for(const c of cut(t,g.t-t))E.push({...c,rest:1});cut(g.t,g.d).forEach((c,i,A)=>E.push({...c,ns:g.ns.map(n=>({n,...at(n.m)})).sort((a,b)=>a.st-b.st),first:!i,tie:i<A.length-1}));t=g.t+g.d}if(q.len-t>.05)for(const c of cut(t,q.len-t))E.push({...c,rest:1});
+let bar=-1,seen={};for(const e of E){const b=Math.floor(e.t/q.b+.01);if(b!=bar){bar=b;seen={}}if(!e.rest)for(const x of e.ns){const now=seen[x.st]??sig[(x.st%7+7)%7];x.sh=e.first&&now!=x.a;seen[x.st]=x.a}}
+const pl=q.p==1.5?1.5:1;let gr=null;for(const e of E){const k=Math.floor(e.t/pl+.01);if(!e.rest&&e.v<1){if(gr&&gr.k==k)gr.e.push(e);else gr={k,e:[e]};e.g=gr}else gr=null}score.H[h]=E}}
+function glyph(ch,x,top,bot,mid){sx.font='100px '+MF;const m=sx.measureText(ch),a=m.actualBoundingBoxAscent,h=a+m.actualBoundingBoxDescent,k=(bot-top)/(h||100);sx.font=100*k+'px '+MF;sx.textAlign='left';sx.fillText(ch,mid?x-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)*k/2:x+m.actualBoundingBoxLeft*k,top+a*k)}
+function drawSheet(){if(vw=='fall'||!score)return;const w=sh.clientWidth,h=sh.clientHeight,r=devicePixelRatio||1;if(!w)return;if(sh.width!=Math.round(w*r)||sh.height!=Math.round(h*r)){sh.width=Math.round(w*r);sh.height=Math.round(h*r)}
+const c=sx,q=SONGS[song],ink='#1d1014',two=hand=='B',sp=Math.min(12.5,h/(two?21.5:13.6)),oy=(h-sp*(two?21.5:13.6))/2,fine=Math.min(...Object.values(score.H).flat().map(e=>e.v)),P=fine<.3?112:fine<.8?78:54,nk=Math.abs(score.n),left=sp*(6.2+nk*.95),cur=left+sp*2.6,X=t=>cur+(t-beat)*P;c.setTransform(r,0,0,r,0,0);c.fillStyle='#fffdf8';c.fillRect(0,0,w,h);
+const S1=two?{R:[oy+7.4*sp,37],L:[oy+18.6*sp,25]}:hand=='R'?{R:[oy+8*sp,37]}:{L:[oy+8*sp,25]},acc={1:'\u266F',0:'\u266E','-1':'\u266D',2:'\u00D7'},shift=(a,y,x)=>a==2?glyph('\u00D7',x,y-.5*sp,y+.5*sp,1):a==-1?glyph(acc[-1],x,y-1.75*sp,y+.7*sp,1):glyph(acc[a],x,y-1.4*sp,y+1.4*sp,1);
+c.fillStyle='#ffcf3f66';c.fillRect(cur-sp,0,sp*2,h);const A=from(),Z=till();
+for(const hd in S1){const [by,b0]=S1[hd],Y=st=>by-(st-b0)*sp/2,E=score.H[hd];c.strokeStyle=ink;c.lineWidth=1;for(let i=0;i<5;i++){c.beginPath();c.moveTo(0,by-i*sp);c.lineTo(w,by-i*sp);c.stroke()}
+c.save();c.beginPath();c.rect(left,0,w,h);c.clip();
+for(let b=Math.max(q.b,Math.floor(beat/q.b)*q.b-q.b);b<=q.len+.01&&X(b)<w+9;b+=q.b){const x=X(b)-sp*1.1;c.fillStyle=ink;c.fillRect(x,by-4*sp,b>q.len-.01?3:1.2,4*sp)}
+for(const e of E){const x=X(e.t);if(x<left-P*4||x>w+P)continue;const dim=part&&(e.t<A-.01||e.t>=Z-.01),dot=[3,1.5,.75].includes(e.v);
+if(e.rest){c.fillStyle=c.strokeStyle=dim?'#bbb0b2':ink;const m=by-2*sp;if(e.v>=2){const full=e.v>=3&&e.v>=q.b-.01||e.v==4;c.fillRect(x-.6*sp,full?m-sp:m-.5*sp,1.2*sp,.5*sp)}else if(e.v>=1){c.lineWidth=sp*.28;c.beginPath();c.moveTo(x-.3*sp,m-1.3*sp);c.lineTo(x+.35*sp,m-.5*sp);c.lineTo(x-.25*sp,m+.1*sp);c.lineTo(x+.4*sp,m+.9*sp);c.quadraticCurveTo(x-.6*sp,m+.5*sp,x+.1*sp,m+1.5*sp);c.stroke()}else for(let k=0;k<(e.v<.3?2:1);k++){const yy=m-.5*sp+k*sp;c.beginPath();c.arc(x-.35*sp,yy,.22*sp,0,7);c.fill();c.lineWidth=sp*.16;c.beginPath();c.moveTo(x-.35*sp,yy+.1*sp);c.quadraticCurveTo(x+.1*sp,yy+.25*sp,x+.4*sp,yy-.2*sp);if(!k)c.lineTo(x,m+(e.v<.3?1.8:1.2)*sp);c.stroke()}
+if(dot){c.beginPath();c.arc(x+.95*sp,m-.5*sp,.18*sp,0,7);c.fill()}continue}
+const on=e.ns.some(z=>run&&z.n.t<=beat+.02&&beat<z.n.t+z.n.d*.95&&notes.includes(z.n)),col=dim?'#bbb0b2':e.ns.every(z=>z.n.ok)?'#22713f':on?'#c2183c':ink;c.fillStyle=c.strokeStyle=col;
+const all=(e.g?e.g.e:[e]).flatMap(z=>z.ns.map(y=>y.st)),mid=b0+4,down=all.reduce((a,b)=>a+b,0)/all.length>=mid;
+for(const z of e.ns){const y=Y(z.st);c.lineWidth=1;for(let l=b0-2;l>=z.st;l-=2){c.beginPath();c.moveTo(x-sp,Y(l));c.lineTo(x+sp,Y(l));c.stroke()}for(let l=b0+10;l<=z.st;l+=2){c.beginPath();c.moveTo(x-sp,Y(l));c.lineTo(x+sp,Y(l));c.stroke()}
+c.beginPath();c.ellipse(x,y,.62*sp,.45*sp,-.35,0,7);if(e.v>=2){c.lineWidth=sp*.18;c.stroke()}else c.fill();if(z.sh)shift(z.a,y,x-1.25*sp);if(dot){c.beginPath();c.arc(x+1.05*sp,y-(z.st%2==b0%2?.5*sp:0),.17*sp,0,7);c.fill()}
+if(e.tie){c.lineWidth=1.3;c.beginPath();c.moveTo(x+.7*sp,y+(down?-.7:.7)*sp);c.quadraticCurveTo(x+e.v*P/2,y+(down?-1.7:1.7)*sp,x+e.v*P-.7*sp,y+(down?-.7:.7)*sp);c.stroke()}}
+if(e.v<4){const bm=e.g&&e.g.e.length>1,end=down?Y(Math.min(...(bm?all:e.ns.map(z=>z.st))))+3.2*sp:Y(Math.max(...(bm?all:e.ns.map(z=>z.st))))-3.2*sp,sxx=x+(down?-.55:.55)*sp,st=down?Y(e.ns.at(-1).st):Y(e.ns[0].st);c.lineWidth=1.4;c.beginPath();c.moveTo(sxx,st);c.lineTo(sxx,end);c.stroke();const dir=down?-1:1;
+if(bm){const i=e.g.e.indexOf(e),nx=e.g.e[i+1],th=.42*sp;if(nx){const x2=X(nx.t)+(down?-.55:.55)*sp;c.fillRect(sxx-.6,down?end-th:end,x2-sxx+1.2,th);if(e.v<.3&&nx.v<.3)c.fillRect(sxx,end+dir*.75*sp-(down?th:0),x2-sxx,th)}else if(e.v<.3&&e.g.e[i-1].v>.3)c.fillRect(sxx-.9*sp,end+dir*.75*sp-(down?th:0),.9*sp,th)}
+else if(e.v<1)for(let k=0;k<(e.v<.3?2:1);k++){c.lineWidth=sp*.22;const y=end+dir*k*.8*sp;c.beginPath();c.moveTo(sxx,y);c.quadraticCurveTo(sxx+.9*sp,y+dir*.9*sp,sxx+.75*sp,y+dir*2*sp);c.stroke()}}
+if(e.first&&(hd=='R'||(!two&&e.ns.length==1))){c.fillStyle=dim?'#bbb0b2':on?'#c2183c':'#4f3a40';c.font='700 13px Figtree,sans-serif';c.textAlign='center';c.fillText(nn(e.ns.at(-1).n.m),x,by+(two?4.3:5.3)*sp)}}
+c.restore();c.fillStyle=ink;if(hd=='R')glyph('\u{1D11E}',sp*1.8,by-5.4*sp,by+1.5*sp,1);else glyph('\u{1D122}',sp*1.8,by-4*sp,by-.85*sp,1);
+const ps=score.n>0?[45,42,46,43,40,44,41]:[41,44,40,43,39,42,38];for(let i=0;i<nk;i++)shift(score.n>0?1:-1,Y(ps[i]-(hd=='L'?14:0)+(hd=='L'?0:0)),sp*(3.9+i*.95));
+c.font=`800 ${2.3*sp}px Gabarito,Figtree,sans-serif`;c.textAlign='center';const tx=sp*(4.9+nk*.95),ts=q.p==1.5?[q.b*2,8]:[q.b,4];c.fillText(ts[0],tx,by-2.2*sp);c.fillText(ts[1],tx,by-.2*sp)}}
+// ---------- Microphone: finds the pitch of a real piano ----------
+// mute: until this moment the page's own sound is playing, so what the microphone hears is ignored
+let mic=null;
+function pitch(x,sr){const W=1500,L0=Math.floor(sr/1100),L1=Math.min(Math.ceil(sr/60),x.length-W),c=[];let best=0;for(let l=L0;l<=L1;l++){let a=0,b=0;for(let i=0;i<W;i+=2){const p=x[i],q=x[i+l];a+=p*q;b+=p*p+q*q}c[l]=b?2*a/b:0}
+let l=L0;while(l<L1&&c[l]>.3)l++;for(let k=l;k<=L1;k++)if(c[k]>best)best=c[k];if(best<.8)return 0;for(let k=l+1;k<L1;k++)if(c[k]>best*.93&&c[k]>=c[k-1]&&c[k]>=c[k+1]){const d=(c[k-1]-c[k+1])/(2*(c[k-1]-2*c[k]+c[k+1])||1);return sr/(k+d)}return 0}
+window.__t={pitch,SONGS};
+function micShow(){const on=!!mic;for(const i of['mic','gmic']){$(i).setAttribute('aria-pressed',on);$(i).textContent=on?'Listening: turn off':'Hear my piano'}}
+function micOff(){clearInterval(mic.iv);mic.s.getTracks().forEach(t=>t.stop());mic=null;micShow()}
+async function micToggle(tell,ready){if(mic){micOff();tell('Microphone off.');return}
+audio();try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),an=ac.createAnalyser();an.fftSize=4096;ac.createMediaStreamSource(s).connect(an);const x=new Float32Array(4096);let hist=[],last=-1,prev=-1,cnt=0,fresh=true;
+const iv=setInterval(()=>{an.getFloatTimeDomainData(x);let e=0;for(let i=2048;i<4096;i++)e+=x[i]*x[i];e=Math.sqrt(e/2048);hist.push(e);if(hist.length>4)hist.shift();if(e<.006){fresh=true;prev=-1;return}if(e>1.5*Math.min(...hist))fresh=true;const f=pitch(x,ac.sampleRate);if(!f){prev=-1;return}const m=Math.round(69+12*Math.log2(f/440));if(ac.currentTime<mute){last=m%12;fresh=false;prev=-1;return}cnt=m==prev?cnt+1:1;prev=m;
+// Games call out wrong notes, so they wait for a slightly longer steady sound
+if(cnt>=(game?3:2)&&(fresh||m%12!=last)){last=m%12;fresh=false;input(m,true);game?.hit?.(m,true)}},45);
+mic={s,iv};micShow();tell(ready)}
+catch(e){tell(e?.name=='NotFoundError'?'No microphone was found.':'The microphone is not available here. If you just allowed it, press the button again. Check that this site may use the microphone in your browser’s settings. Meanwhile, tap the keys on the screen.')}}
+$('mic').onclick=()=>micToggle(say,'Listening. Put this device near the piano and press Learn it. For chords it checks only that it hears one of the notes.');
+$('gmic').onclick=()=>micToggle(t=>$('gheard').textContent=t,'Listening. Put this device near the piano and play one note at a time.');
+// ---------- Recorder: sound plus a title card, saved as a small video ----------
+let rec=null,assets=null,RECS=[];
+const recSay=t=>{$('recmsg').textContent=t;say(t)},recBtn=t=>{for(const i of['rec','rec2']){$(i).textContent=t;$(i).classList.toggle('on',!!rec)}},mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+async function recToggle(){if(rec){rec.m.state!='inactive'&&rec.m.stop();return}const cvs=document.createElement('canvas');cvs.width=480;cvs.height=270;const mime=window.MediaRecorder&&cvs.captureStream?['video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m)):'';if(!mime){recSay('This browser cannot record. Try Chrome on a laptop or Android phone.');return}
+audio();let own=null,st;try{st=mic?mic.s:(own=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}))}catch(e){recSay(e?.name=='NotFoundError'?'No microphone was found.':'The microphone is not available here. If you just allowed it, press Record again. Check that this site may use the microphone in your browser’s settings.');return}
+const x=cvs.getContext('2d'),name=SONGS[song].n,hd=hand,t0=Date.now(),an=ac.createAnalyser(),lv=new Float32Array(1024),src=ac.createMediaStreamSource(st.clone()),bars=Array(40).fill(0);src.connect(an);an.fftSize=1024;
+const paint=()=>{an.getFloatTimeDomainData(lv);let e=0;for(const v of lv)e+=v*v;bars.push(Math.min(1,Math.sqrt(e/1024)*9));bars.shift();x.fillStyle='#6e0c24';x.fillRect(0,0,480,270);x.fillStyle='#ffcf3f';bars.forEach((v,i)=>x.fillRect(24+i*10.8,215-v*70,7,4+v*70));x.fillStyle='#fff';x.font='800 26px Gabarito,sans-serif';x.fillText(name.length>34?name.slice(0,33)+'\u2026':name,24,56);x.font='600 18px Figtree,sans-serif';x.fillText(HANDS[hd]+', '+new Date(t0).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),24,86);const s=(Date.now()-t0)/1000;if(rec){recBtn('Stop recording '+mmss(s));if(s>=180&&rec.m.state!='inactive')rec.m.stop()}};paint();
+const ms=new MediaStream([...cvs.captureStream(8).getVideoTracks(),...st.getAudioTracks().map(t=>t.clone())]),m=new MediaRecorder(ms,{mimeType:mime,videoBitsPerSecond:100000,audioBitsPerSecond:96000}),ch=[];m.ondataavailable=e=>e.data.size&&ch.push(e.data);
+m.onstop=async()=>{clearInterval(rec.iv);src.disconnect();src.mediaStream.getTracks().forEach(t=>t.stop());ms.getTracks().forEach(t=>t.stop());own?.getTracks().forEach(t=>t.stop());rec=null;recBtn('Record');const type=mime.split(';')[0],blob=new Blob(ch,{type}),row={name,hand:hd,at:t0,secs:Math.round((Date.now()-t0)/1000),week:cur[0]+1};practised();save();
+if(!assets||!db){RECS.push({...row,url:URL.createObjectURL(blob)});recSay('You can listen now under Recordings in the Course tab, but this one could not be saved. Private browsing may block saving.');drawRecs();return}
+recSay('Saving your recording.');try{const u=await assets.upload(blob,{type});await db.doc('recordings/r'+t0).set({...row,asset:u.id});RECS.push({...row,asset:u.id,id:'r'+t0});recSay('Recording saved. Find it under Recordings in the Course tab.')}catch(e){RECS.push({...row,url:URL.createObjectURL(blob)});recSay(e?.code=='quota_or_state'?'There is no space left. Delete an old recording, then try again. You can listen to this one until you close the page.':'It could not be saved, but you can listen to it until you close the page.')}drawRecs()};
+rec={m};rec.iv=setInterval(paint,120);m.start(1000);recBtn('Stop recording 0:00');recSay('Recording. Play when you are ready.')}
+$('rec').onclick=$('rec2').onclick=recToggle;
+function drawRecs(){const el=$('recs');el.textContent='';const L=[...RECS].sort((a,b)=>b.at-a.at);L.forEach((r,i)=>{const d=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p'),v=document.createElement('video'),x=document.createElement('button');b.textContent=r.name;p.className='soft';p.textContent=[HANDS[r.hand],new Date(r.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),'week '+r.week,mmss(r.secs||0)].join(', ')+(L.length>1&&i==L.length-1?'. Your first recording':'')+(r.url?'. Not saved':'');v.controls=true;v.preload='none';v.playsInline=true;if(r.url)v.src=r.url;else Store.get('blob-'+r.asset).then(b=>{if(b)v.src=URL.createObjectURL(b)}).catch(()=>{});x.textContent='Delete';let sure=0;
+x.onclick=async()=>{if(!sure){sure=1;x.textContent='Tap again to delete for good';setTimeout(()=>{sure=0;x.textContent='Delete'},4000);return}try{if(r.asset){await assets.delete(r.asset);await db.doc('recordings/'+r.id).delete()}RECS=RECS.filter(y=>y!=r);drawRecs()}catch{$('recmsg').textContent='It could not be deleted. Try again in a moment.'}};d.append(b,p,v);if(r.url||assets)d.append(x);el.append(d)})}
+(async()=>{try{assets=await HOME.use('assets')||null;const D=await HOME.use('db');if(!D)return;const q=await D.collection('recordings').get();for(const s of q.docs)if(!RECS.some(r=>r.id==s.id))RECS.push({...s.data(),id:s.id});drawRecs()}catch{}})();
+// ---------- Session list ----------
+const key=(w,d,s)=>`${w}-${d}-${s}`,on=(w,d,s)=>(S.done[key(w,d,s)]||0)>0,HYMNS_ADDED=1798219900000,dayDone=(w,d)=>[0,1,2].every(s=>on(w,d,s))&&(on(w,d,3)||[0,1,2].every(s=>S.done[key(w,d,s)]<HYMNS_ADDED));
+const pick=()=>{for(let w=0;w<12;w++)for(let d=0;d<5;d++)if(!dayDone(w,d))return[w,d];return[11,4]};
+let cur=pick();
+// The path: a session opens when the one before it is complete, and a step when the step before it is ticked
+const isOpen=(w,d)=>{const [a,b]=pick();return w*5+d<=a*5+b||dayDone(w,d)},stepOpen=(w,d,i)=>on(w,d,i)||i==0||on(w,d,i-1);
+const ytFind=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' easy piano tutorial');
+const hymnVid=(w,d)=>{const a=HY[w][d].split('~')[2]||'',k=a.split(' ')[1],s=SONGS[k]?.hy?SONGS[k]:null;if(!s)return'';const h=INDEX[s.hy-1];return h[2]?`<a class="yt" target="_blank" rel="noopener" href="${ytFind('hymn '+h[2].toLowerCase()).replace(/'/g,'%27')}">Find this hymn on YouTube</a>`:''};
+const actName=a=>a[0]=='r'?'Open the recorder':a[0]=='p'?'Load in the player':a[0]=='j'?'Open the jam':'Open the game';
+function drawSess(){const [w,d]=cur,W=WEEKS[w],D=W[2][d],n=[0,1,2,3].filter(s=>on(w,d,s)).length;
+$('sess').innerHTML=`<p class="soft">Week ${w+1}, session ${d+1} of 5: ${W[0]}</p><h2 style="margin-top:4px">${D[0]}</h2><div class="bar"><i style="width:${n/4*100}%"></i></div><a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${VID[w][d][0]}"><svg viewBox="0 0 48 34" aria-hidden="true"><rect width="48" height="34" rx="8" fill="#d8203f"/><path d="M19 9.5v15L32 17z" fill="#fff"/></svg><span><b>Watch first: ${VID[w][d][1]}</b><small>Plays here, above the piano</small></span></a>`+D.slice(1).map((s,i)=>{const [m,t,a]=s.split('~');const lk=!stepOpen(w,d,i),dis=lk?' disabled':'';return`<div class="step${i==3?' hym':''}${lk?' lock':''}"><button class="tick"${dis} data-s="${i}" aria-pressed="${on(w,d,i)}" aria-label="Mark step ${i+1} done">${on(w,d,i)?'✓':''}</button><div>${lk?`<b class="lk">Locked. Finish step ${i} first.</b>`:''}${i==3?'<h3>Hymn</h3>':''}<p>${t}</p><div class="row"><span class="soft">${m} minutes</span>${a?`<button${dis} data-a="${a}">${actName(a)}</button>`:''}${i==3&&MORE[w]?`<button${dis} data-a="p h${MORE[w]} ${MOREHOW[d]}">Extra: hymn ${SONGS['h'+MORE[w]].n}</button>`:''}${i==3&&!lk?hymnVid(w,d):''}</div></div></div>`}).join('')+`<div class="row" style="margin-top:18px"><button id="prevd">Previous</button><button id="nextd" class="${n==4?'go':''}">Next session</button>${n==4?'<b>Session complete.</b>':'<span class="soft">The next session opens when all four steps are ticked.</span>'}</div>`;
+$('prevd').disabled=!w&&!d;$('nextd').disabled=w==11&&d==4||!isOpen(w+(d==4),(d+1)%5);$('prevd').onclick=()=>move(-1);$('nextd').onclick=()=>move(1);drawToday()}
+function setDay(w,d){if(!isOpen(w,d))[w,d]=pick();cur=[w,d];drawSess();const a=WEEKS[w][2][d].slice(1).map(s=>s.split('~')[2]).find(a=>a?.[0]=='p');if(a){const [,s,h,v,k]=a.split(' ');load(s,h,+v,k)}else load(SONGOF[w],'B',70)}
+function move(k){const i=cur[0]*5+cur[1]+k;setDay(Math.floor(i/5),i%5);$('sess').scrollIntoView()}
+function tube(id,title){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1';f.title=title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('tubein').replaceChildren(f);$('tubea').href='https://www.youtube.com/watch?v='+id;$('tube').hidden=false;$('v-practice').scrollIntoView()}
+$('tubex').onclick=()=>{$('tubein').replaceChildren();$('tube').hidden=true};
+$('sess').onclick=e=>{const v=e.target.closest('.vid');if(v&&location.protocol!='file:'){e.preventDefault();const [w,d]=cur;tube(...VID[w][d]);return}const b=e.target.closest('button');if(!b)return;if(b.dataset.s){const was=dayDone(...cur),k=key(...cur,b.dataset.s);if(!stepOpen(...cur,+b.dataset.s))return;S.done[k]=Date.now()*(S.done[k]>0?-1:1);if(S.done[k]>0)practised();save();drawSess();drawCourse();if(!was&&dayDone(...cur)){toast(`Session ${cur[1]+1} of week ${cur[0]+1} done. Well played!`);party()}award();drawToday();$('sess').querySelector(`[data-s="${b.dataset.s}"]`)?.focus({preventScroll:true})}
+else if(b.dataset.a){const [k,x,h,v,c]=b.dataset.a.split(' ');if(k=='r'){location.hash='course';setTimeout(()=>$('rechead').scrollIntoView(),60)}else if(k=='p'){load(x,h,+v,c);if(SONGS[x].hy&&!sol)$('solb').click();$('stage').scrollIntoView()}else{location.hash='games';setGame(x);scrollTo(0,0)}}};
+function drawCourse(){let n=0;for(let w=0;w<12;w++)for(let d=0;d<5;d++)n+=dayDone(w,d);
+const open=[...document.querySelectorAll('#weeks details')].map(x=>x.open);
+$('stats').innerHTML=[[n,'of 60 sessions done'],[Object.keys(S.days).length,'days practised'],[new Set(Object.keys(S.best).filter(k=>S.best[k]>=80&&SONGS[k.slice(0,-1)]).map(k=>k.slice(0,-1))).size,'songs at 80% or more']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+$('road').innerHTML=WEEKS.map((W,w)=>{const n=W[2].filter((_,d)=>dayDone(w,d)).length;return`<button data-w="${w}" class="${n==5?'full':''}${w==cur[0]?' now':''}" style="--p:${n*20}" aria-label="Week ${w+1}: ${n} of 5 sessions done"><span>${w+1}</span></button>`}).join('');drawBadges();
+$('weeks').innerHTML=WEEKS.map((W,w)=>`<details ${(open.length?open[w]:w==cur[0])?'open':''}><summary><b>${w+1}</b><span><h3>${W[0]}</h3><span class="soft">${W[1]}</span></span><span>${isOpen(w,0)?W[2].filter((_,d)=>dayDone(w,d)).length+'/5':'Locked'}</span></summary><div class="days">${W[2].map((D,d)=>`<button data-w="${w}" data-d="${d}"${isOpen(w,d)?'':' disabled'}><span>${d+1}. ${D[0]}</span><span>${dayDone(w,d)?'✓':isOpen(w,d)?'Open':'Locked'}</span></button>`).join('')}</div></details>`).join('')}
+$('road').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=$('weeks').children[+b.dataset.w];d.open=true;d.scrollIntoView()};
+$('weeks').onclick=e=>{const b=e.target.closest('button');if(b){setDay(+b.dataset.w,+b.dataset.d);location.hash='practice';scrollTo(0,0)}};
+// ---------- Games ----------
+const GAMES={keys:['Key finder','Find the named key, on your piano or here. Ten rounds against the clock.'],read:['Read the note','See a note on the staff, tap its key. Ten rounds.'],sol:['Find the sol-fa','Doh moves each round. Tap the sound named, counting up from doh. Ten rounds.'],ear:['Copy by ear','You hear C, then a mystery note. Tap the mystery note. Ten rounds.'],beat:['Rhythm tap','Four clicks count you in. Then tap on every blue block.'],black:['Black-key jam','Play any highlighted key, here or on your piano. Nothing can clash.'],blues:['Blues jam','A 12-bar loop in C. Improvise with the highlighted keys.'],sway:['Six-eight jam','A gentle loop in six. Use the five highlighted keys.']};
+const JAMS={black:{bpm:80,b:4,sc:[1,3,6,8,10],ch:[[42,54,58,61],[39,54,58,63],[47,54,59,63],[37,56,59,61]]},blues:{bpm:104,b:4,sc:[0,3,5,6,7,10],ch:'CCCCFFCCGFCG'.split('').map(c=>({C:[36,52,58,60],F:[41,51,57,60],G:[43,53,59,62]})[c])},sway:{bpm:84,b:3,sc:[0,2,4,7,9],ch:[[36,52,55,60],[45,52,57,60],[41,53,57,60],[43,55,59,62]]}};
+let G='keys',game=null,GB,warm=false,focus=null;
+$('gpick').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button data-g="${k}">${g[0]}</button>`).join('');$('gpick').onclick=e=>{if(e.target.dataset.g)setGame(e.target.dataset.g)};
+function stopGame(){if(game){clearInterval(game.iv);clearTimeout(game.to);hush();game=null}$('gstart').textContent='Start'}
+function setGame(k){stopGame();G=k;warm=false;focus=null;$('gback').hidden=true;for(const b of $('gpick').children)b.setAttribute('aria-pressed',b.dataset.g==k);$('gq').textContent=GAMES[k][0];const b=S.best['g'+k];$('ginfo').textContent=GAMES[k][1]+(b?` Best: ${b}${k=='beat'?'%':' points'}.`:'');$('staff').toggleAttribute('hidden',k!='read');$('beats').hidden=$('pad').hidden=k!='beat';$('gkb').hidden=k=='beat';$('gmic').hidden=k=='beat'||!!JAMS[k];$('gheard').hidden=$('gmic').hidden;$('gheard').textContent='';$('staff').innerHTML='';$('beats').innerHTML='';
+if(k!='beat'){const J=JAMS[k],[lo,hi]=J?[60,79]:k=='ear'?[60,67]:k=='read'?[60,79]:k=='sol'?[60,76]:[60,71];GB=board($('gkb'),lo,hi,m=>{audio();tone(m,ac.currentTime,.4,.28);mute=ac.currentTime+1;game?.hit?.(m)},(m,n)=>J||k=='ear'||k=='sol'?(black(m)?'':nm(m)):m==60?'C':'');if(J)for(const m in GB.K)if(J.sc.includes(m%12))GB.K[m].classList.add('safe')}}
+function staff(m){const st=[0,0,1,1,2,3,3,4,4,5,5,6][m%12]+7*(Math.floor(m/12)-5),y=120-st*6;let s='';for(let i=0;i<5;i++)s+=`<path d="M20 ${108-i*12}H280" stroke="#1d1014" stroke-width="1.5"/>`;s+=`<text x="26" y="104" font-size="72" fill="#1d1014" font-family="'Noto Music','Segoe UI Symbol','Apple Symbols',serif">&#119070;</text>`;if(st==0)s+='<path d="M148 120H192" stroke="#1d1014" stroke-width="1.5"/>';s+=`<ellipse cx="170" cy="${y}" rx="9" ry="6.5" transform="rotate(-18 170 ${y})" fill="#1d1014"/><path d="M${st>5?162:178} ${y}v${st>5?36:-36}" stroke="#1d1014" stroke-width="2"/>`;$('staff').innerHTML=s}
+const mixed0=b=>b?'Come back tomorrow: a little each day fixes it.':'All clean. These keys are yours.';
+// Accuracy matters most: 5 points a wrong note, and at most 20 for time. A real piano gets 6 seconds a round, the screen 2.5.
+const quizScore=(bad,s,n,heard,ear)=>Math.max(5,Math.round(100-bad*5-(ear?0:Math.min(20,Math.max(0,s-(heard?6:2.5)*n)*.5))));
+function quiz(){const pool=focus&&G=='keys'?focus.flatMap(f=>{const i=NM.indexOf(f);return[i,i,i,(i+1)%12,(i+11)%12]}).map(i=>60+i):G=='sol'?[2,4,5,7,9,11]:G=='keys'?[...Array(12).keys()].map(i=>60+i):G=='read'?[60,62,64,65,67,69,71,72,74,76,77,79]:[60,62,64,65,67];let i=0,bad=0,q,ans,doh,heard=false,slip=false,mixed=[],t0=performance.now(),lock=true;const RN=warm?5:10;
+const next=()=>{if(!game)return;if(i==RN){$('gheard').textContent=mixed.length?'To practise: '+mixed.slice(0,4).join('; ')+'.':'No wrong notes.';const s=(performance.now()-t0)/1000,p=quizScore(bad,s,RN,heard,G=='ear'),o=S.best['g'+G]||0;if(focus&&!warm){practised();save();drawCourse();stopGame();$('gq').textContent='Drill done';$('ginfo').textContent=`${bad} wrong. ${mixed0(bad)}`;drawToday();return}if(warm){practised();save();drawCourse();stopGame();$('gq').textContent='Warmed up';$('ginfo').textContent=`${p} points. ${cheer(p)} Your fingers are ready for step 1.`;$('gback').hidden=false;award();return}S.best['g'+G]=Math.max(o,p);practised();save();drawCourse();stopGame();$('gq').textContent=p+' points '+starTxt(stars(p));$('ginfo').textContent=`${bad} wrong, ${Math.round(s)} seconds. ${p>o&&o?'A new best! ':''}${cheer(p)} Best: ${S.best['g'+G]}.`;if(p>o&&o||stars(p)==3)party();checkCh('g',G,null,p);award();return}
+let n;do n=pool[Math.floor(Math.random()*pool.length)];while(n==q);q=n;i++;lock=false;slip=false;$('ginfo').textContent=`Round ${i} of ${RN}`;if(G=='sol'){const K=['C','G','F','D','Bb'][Math.floor(Math.random()*5)];doh=FL.indexOf(K);ans=(doh+q)%12;$('gq').textContent=`Doh is ${K}. Find ${SF[q]}`}else if(G=='keys')$('gq').textContent='Find '+nm(q);else if(G=='read'){$('gq').textContent='Which key?';staff(q)}else{$('gq').textContent='Which note?';const t=ac.currentTime+.1;tone(60,t,.5);tone(q,t+.8,.8);mute=t+2.1}};
+// loose = heard by microphone: any octave counts, shown on the matching key of this keyboard
+game={hit(m,loose){if(lock)return;if(loose)heard=true;const want=G=='sol'?ans:q%12,right=G=='sol'||loose?m%12==want:m==q,k=loose?60+m%12:m,who=loose?'I heard ':'You played ';
+const nk=NM[want],nc=S.nm[nk]?.c||0;if(right){if(G=='keys'&&!slip&&nc)S.nm[nk]={c:nc-1,t:Date.now()};lock=true;mark(GB.K[G=='sol'?k:q],'ok',nm(want));$('gheard').textContent=`${who}${nm(m)}. Correct!`;game.to=setTimeout(next,G=='ear'?900:mic?700:320);return}
+bad++;if(G=='keys'&&!slip)S.nm[nk]={c:Math.min(6,nc+2),t:Date.now()};slip=true;mark(GB.K[k],'no',nm(m));let d=(want-m%12+12)%12;if(d>6)d-=12;if(G=='ear')d=q-k;else if(G=='read'&&!loose)d=q-m;const up=d>0,n=Math.abs(d);
+$('gheard').textContent=`${who}${nm(m)}. `+(G=='keys'?`${nm(q)} is ${n} ${n==1?'key':'keys'} to the ${up?'right':'left'}, counting black keys.`:G=='sol'?`With doh on ${FL[doh]}, that is ${SF[(m-doh+120)%12]}. Go ${up?'up':'down'} to find ${SF[q]}.`:G=='read'?`Go ${up?'up':'down'} from there.`:`The mystery note is ${up?'higher':'lower'}.`);
+const t=G=='sol'?`${SF[q]} when doh is ${FL[doh]}`:`${nm(q)} (you played ${nm(m)})`;if(!mixed.includes(t))mixed.push(t);
+if(G=='ear'){const t=ac.currentTime+.6;tone(q,t,.8);mute=t+1.3}}};$('gheard').textContent=mic?'Listening. Play the note on your piano.':'';next()}
+function beatGame(){const P=['1000100010001000','1000100010100010','1010100010101000','1000001010001000','1000101010001010','1010001010100010'][Math.floor(Math.random()*6)],r=84/60;$('beats').innerHTML=[...P].map(c=>`<i class="${c=='1'?'x':''}"></i>`).join('');const cells=$('beats').children,t0=ac.currentTime+.2,at=[...P].flatMap((c,i)=>c=='1'?[4+i/2]:[]),taps=[];for(let i=0;i<12;i++)click(t0+i/r,i%4==0);$('gq').textContent='Count in';
+game={tap(){taps.push((ac.currentTime-t0-Math.min(.2,ac.outputLatency||0))*r)},iv:setInterval(()=>{const b=(ac.currentTime-t0)*r,c=Math.floor((b-4)*2);$('gq').textContent=b<4?String(Math.max(1,Math.floor(b)+1)):'Tap';for(let i=0;i<16;i++)cells[i].classList.toggle('now',i==c);if(b>12.3){const used=new Set;let sc=0;for(const a of at){let j=-1,d=.3;taps.forEach((x,k)=>{if(!used.has(k)&&Math.abs(x-a)<d){d=Math.abs(x-a);j=k}});if(j>=0){used.add(j);sc+=d<.13?1:.6}}const p=Math.max(0,Math.round(100*(sc-.3*(taps.length-used.size))/at.length));const o=S.best.gbeat||0;S.best.gbeat=Math.max(o,p);practised();save();drawCourse();stopGame();$('gq').textContent=p+'% in time '+starTxt(stars(p));$('ginfo').textContent=(p>o&&o?'A new best! ':'')+(p>=80?'Solid. Press Start for another pattern.':'Count aloud, then try again.');if(p>o&&o||stars(p)==3)party();checkCh('g','beat',null,p);award()}},30)}}
+$('pad').addEventListener('pointerdown',e=>{e.preventDefault();game?.tap?.()});$('pad').addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();game?.tap?.()}});
+function jam(){const J=JAMS[G],r=J.bpm/60,t0=ac.currentTime+.2;let n=0;const step=()=>{while(t0+n/2/r<ac.currentTime+.4){const t=t0+n/2/r,per=J.b*2,p=n%per,c=J.ch[Math.floor(n/per)%J.ch.length],sw=G=='blues'&&p%2?.17/r:0;if(p==0||(J.b==4&&p==4)||(J.b==3&&p==3))tone(c[0],t,.8,.2);if(J.b==4?p%4==2:p%3!=0)c.slice(1).forEach(m=>tone(m,t+sw,.35,.05));if(J.b==4?1:p%3==0)click2(t+sw,p%4==2&&J.b==4);n++}$('ginfo').textContent=`Bar ${Math.floor(Math.max(0,(ac.currentTime-t0)*r)/J.b)%J.ch.length+1} of ${J.ch.length}`};game={iv:setInterval(step,60)};$('gq').textContent='Play anything highlighted';practised();save();step()}
+function click2(t,h){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=h?320:5200;g.gain.setValueAtTime(h?.12:.025,t);g.gain.exponentialRampToValueAtTime(.0008,t+(h?.09:.03));o.connect(g);g.connect(out);o.start(t);o.stop(t+.1);live.push(o);o.onended=()=>{live=live.filter(x=>x!=o)}}
+$('gback').onclick=()=>{location.hash='practice';scrollTo(0,0)};
+$('gstart').onclick=()=>{if(game){stopGame();setGame(G);return}warm=false;$('gback').hidden=true;stop();audio();if(G=='beat')beatGame();else if(JAMS[G])jam();else quiz();$('gstart').textContent='Stop'};
+// ---------- Hymn finder ----------
+const tc=t=>t.toLowerCase().replace(/(^|[\s(-])(\S)/g,(m,a,b)=>a+b.toUpperCase());
+let HB,hy=INDEX[99],hdoh='F',shown=30;const SEL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'],inP=n=>Object.keys(SONGS).find(k=>SONGS[k].hy==n);
+function hymn(h,doh){hy=h;hdoh=doh||h[3]||'C';const o=FL.indexOf(hdoh),lo=(o>6?48:60)+o;$('hname').textContent=`${h[0]}. ${h[1]}`;$('hinfo').textContent=(h[2]?tc(h[2])+'. ':'')+(h[0]=='374'?'The book gives E minor, where doh is G.':h[3]?`The book sets doh on ${h[3]}.`:'The book gives no key here, so choose one that suits your voice.')+(hdoh!=(h[3]||'C')?` You moved it to ${hdoh}.`:'')+(hdoh!='C'?' Tap C below for the easiest keys.':'');
+$('dohs').innerHTML=SEL.map(k=>`<button data-k="${k}" aria-pressed="${k==hdoh}">${k}</button>`).join('');HB=board($('hkb'),lo-5,lo+16,m=>{audio();tone(m,ac.currentTime,.5);flash(HB.K[m],'ok')},m=>{const x=SF[(m-lo+120)%12];return x.length==1?x+(m<lo?',':m>=lo+12?'’':''):''});for(const m in HB.K){const x=SF[(m-lo+120)%12];if(x=='d')HB.K[m].classList.add('R');else if(x.length==1)HB.K[m].classList.add('safe')}
+$('hplay').hidden=!inP(h[0])}
+$('dohs').onclick=e=>{if(e.target.dataset.k)hymn(hy,e.target.dataset.k)};$('hplay').onclick=()=>{load(inP(hy[0]),'R',60,hdoh==hy[3]);if(!sol)$('solb').click();location.hash='practice';scrollTo(0,0)};
+const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'‘,.!?]/g,'');
+function hlist(){const q=plain($('hfind').value.trim()),L=INDEX.filter(h=>!q||(/^\d+$/.test(q)?h[0].startsWith(q):plain(h[1]+' '+h[2]).includes(q)));if(!q)L.sort((a,b)=>!!inP(b[0])-!!inP(a[0])||a[0]-b[0]);$('hlist').innerHTML=L.slice(0,shown).map(h=>`<button data-n="${h[0]}"><b>${h[0]}</b><span>${h[1]}<small>${h[2]?tc(h[2]):''}</small></span><span>${inP(h[0])?'In player':h[3]}</span></button>`).join('');$('hmore').textContent=L.length?L.length>shown?`Showing ${shown} of ${L.length}. Search to find the rest.`:'':'No hymn matches. Try one word, or the number.'}
+$('hfind').oninput=hlist;$('hlist').onclick=e=>{const b=e.target.closest('button');if(b){hymn(INDEX[b.dataset.n-1]);$('hbox').scrollIntoView()}};hymn(INDEX[99]);hlist();
+// ---------- Daily lift: warm-up, challenge, badges, celebrations ----------
+const CHG={keys:['Key finder',75,' points'],read:['Read the note',70,' points'],sol:['Find the sol-fa',70,' points'],ear:['Copy by ear',80,' points'],beat:['Rhythm tap',80,'%']},HANDS={R:'right hand',L:'left hand',B:'both hands'};
+function todayCh(){const d=today();if(S.ch[d]&&(S.ch[d].t=='g'?CHG[S.ch[d].s]:SONGS[S.ch[d].s]))return S.ch[d];const h=[...d].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),[w,dd]=pick(),acts=l=>l.map(x=>x.split('~')[2]).filter(a=>a?.[0]=='p');let c;
+if(h%3<2){const a=(h%3?acts([HY[w][dd],...HY[w]]):acts([...WEEKS[w][2][dd].slice(1,4),...WEEKS[w][2].flatMap(D=>D.slice(1,4))]))[0];if(a){const [,s,hd]=a.split(' ');if(SONGS[s])c={t:'p',s,h:hd,g:hd=='B'?70:80}}}
+if(!c){const pool=w?['keys','read','sol','ear','beat']:['keys','ear','beat'],g=pool[(h>>>3)%pool.length];c={t:'g',s:g,g:CHG[g][1]}}S.ch[d]=c;save();return c}
+const chText=c=>c.t=='p'?`Score ${c.g}% or more on ${SONGS[c.s].hy?'hymn '+SONGS[c.s].n.replace('. ',', '):SONGS[c.s].n}, ${HANDS[c.h]}, in Learn it or Play along.`:`Score ${c.g}${CHG[c.s][2]} or more in ${CHG[c.s][0]}.`;
+function checkCh(t,s,h,p){const c=todayCh();if(c.done||c.t!=t||c.s!=s||(t=='p'&&c.h!=h)||p<c.g)return;c.done=Date.now();save();toast('Today’s challenge done. Well played!');party();drawToday()}
+function warmUp(g){location.hash='games';setGame(g);warm=true;stop();audio();quiz();$('gstart').textContent='Stop';scrollTo(0,0)}
+const worst=()=>Object.entries(S.miss).map(([k,v])=>({id:k.split(':')[0].slice(0,-1),h:k.split(':')[0].slice(-1),u:+k.split(':')[1],c:v.c})).filter(x=>x.c>1&&SONGS[x.id]).sort((a,b)=>b.c-a.c)[0],mixed=()=>Object.entries(S.nm).filter(([k,v])=>v.c>0&&NM.includes(k)).sort((a,b)=>b[1].c-a[1].c).slice(0,3).map(x=>x[0]);
+function troubleTile(){const t=worst(),m=mixed();if(!t&&!m.length)return'';return`<div><h3>Fix these</h3><p>${t?`${SONGS[t.id].n}, ${HANDS[t.h]}: bar ${t.u+1} keeps slipping.`:''}${m.length?`${t?' ':''}Keys you mix up: ${m.join(', ')}.`:''}</p><div class="row">${t?'<button id="fgo">Practise the bars</button>':''}${m.length?'<button id="ngo">Drill the keys</button>':''}</div></div>`}
+function drawToday(){const el=$('today');if(!el)return;const st=streaks(),c=todayCh(),[w,d]=cur,pool=w?['keys','ear','read','sol']:['keys','ear'],g=pool[(w*5+d)%pool.length],D=new Date,wk=[];D.setHours(12);for(let i=6;i>=0;i--){const x=new Date(D);x.setDate(D.getDate()-i);wk.push({k:ymd(x),l:x.toLocaleDateString('en',{weekday:'narrow'}),y:!!S.days[ymd(x)],t:!i})}
+const msg=!st.now?(Object.keys(S.days).length?'Play anything today to start a new run of days.':'Play anything today to start your first run of days.'):S.days[today()]?`You have practised today. Your longest run is ${st.best} ${st.best==1?'day':'days'}.`:`Play today to make it ${st.now+1} days in a row.`;
+el.innerHTML=`<div class="tcard"><div class="tstat"><span><b>${st.now}</b>${st.now==1?'day':'days'} in a row</span><span><b>${allStars()}</b>stars</span><span class="wkd" role="img" aria-label="${wk.filter(x=>x.y).length} of the last 7 days practised">${wk.map(x=>`<span class="${x.y?'y':''}${x.t?' t':''}">${x.l}</span>`).join('')}</span></div><p class="soft">${msg}</p>
+<div class="tgo"><div><h3>Warm-up</h3><p>Five quick rounds of ${GAMES[g][0]}, about a minute, before step 1.</p><div class="row"><button class="go" id="wgo" data-g="${g}">Start warm-up</button></div></div>${troubleTile()}<div><h3>Today’s challenge</h3><p>${chText(c)}</p><div class="row">${c.done?'<span class="got">✓ Done. A new one comes tomorrow.</span>':'<button id="cgo">Try it</button>'}</div></div></div></div>`}
+$('today').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='wgo')warmUp(b.dataset.g);else if(b.id=='fgo'){const t=worst();if(!t)return;const N=unitsOf(SONGS[t.id]),a=Math.max(0,Math.min(t.u,N-2));load(t.id,t.h,50,false,{a,z:Math.min(N-1,a+1),own:1});if(SONGS[t.id].hy&&!sol)$('solb').click();$('stage').scrollIntoView();say('Press Learn it. Three clean runs in a row clears this spot.')}else if(b.id=='ngo'){const f=mixed();location.hash='games';setGame('keys');focus=f;$('gq').textContent='Drill: '+f.join(', ');$('ginfo').textContent='Ten rounds, mostly on the keys you mix up.';scrollTo(0,0)}else if(b.id=='cgo'){const c=todayCh();if(c.t=='p'){load(c.s,c.h,c.h=='B'?50:60);if(SONGS[c.s].hy&&!sol)$('solb').click();$('stage').scrollIntoView()}else{location.hash='games';setGame(c.s);scrollTo(0,0)}}};
+const at80=f=>new Set(Object.keys(S.best).filter(k=>S.best[k]>=80&&SONGS[k.slice(0,-1)]&&'RLB'.includes(k.slice(-1))&&f(k)).map(k=>k.slice(0,-1))).size,isHy=k=>SONGS[k.slice(0,-1)].hy;
+const weeksDone=n=>{for(let w=0;w<n;w++)for(let d=0;d<5;d++)if(!dayDone(w,d))return false;return true};
+const BADGES=[['first','♪','First steps','Practise on any day',()=>Object.keys(S.days).length>0],
+['streak3','3','Three in a row','Practise three days in a row',()=>streaks().best>=3],
+['streak7','7','Full week','Practise seven days in a row',()=>streaks().best>=7],
+['days20','20','Twenty days','Practise on twenty different days',()=>Object.keys(S.days).length>=20],
+['song','★','First song','Score 80% or more on any piece',()=>at80(()=>1)>0],
+['hymn','♫','First hymn','Score 80% or more on a hymn',()=>at80(isHy)>0],
+['hymns5','5','Choir ready','Score 80% or more on five hymns',()=>at80(isHy)>=5],
+['both','2','Two hands','Score 80% or more with both hands',()=>at80(k=>k.endsWith('B'))>0],
+['stars','25','Star collector','Collect 25 stars',()=>allStars()>=25],
+['ear','♪','Good ears','Score 80 or more in Copy by ear',()=>(S.best.gear||0)>=80],
+['beat','♩','Steady beat','Score 80% or more in Rhythm tap',()=>(S.best.gbeat||0)>=80],
+['week1','1','Week one','Finish every session in week 1',()=>weeksDone(1)],
+['month','4','One month','Finish weeks 1 to 4',()=>weeksDone(4)],
+['ch5','!','Challenger','Finish five daily challenges',()=>Object.values(S.ch).filter(c=>c?.done).length>=5],
+['grad','12','Concert pianist','Finish all 60 sessions',()=>weeksDone(12)]];
+function drawBadges(){const n=BADGES.filter(b=>S.got[b[0]]).length;$('bhead').textContent=`Badges: ${n} of ${BADGES.length}`;$('badges').innerHTML=BADGES.map(b=>`<div class="${S.got[b[0]]?'y':''}"><i aria-hidden="true">${b[1]}</i><b>${b[2]}${S.got[b[0]]?' ✓':''}</b><small>${b[3]}</small></div>`).join('')}
+function award(quiet){const fresh=BADGES.filter(b=>!S.got[b[0]]&&b[4]());if(!fresh.length)return;for(const b of fresh)S.got[b[0]]=today();save();if(!quiet){for(const b of fresh)toast('New badge: '+b[2]);party()}drawBadges()}
+let tq=[],tt=0;function toast(t){tq.push(t);if(!tt)nextToast()}
+function nextToast(){const e=$('toast');if(!tq.length){e.classList.remove('on');tt=0;return}e.textContent=tq.shift();e.classList.add('on');tt=setTimeout(()=>{e.classList.remove('on');tt=setTimeout(nextToast,350)},3200)}
+let fxf=0;function party(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('fx'),x=c.getContext('2d');if(!x)return;const W=innerWidth,H=innerHeight,r=devicePixelRatio||1;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);const col=['#ffcf3f','#a9dcff','#d8203f','#7be0a0','#ffffff'],P=Array.from({length:110},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.4,vx:(Math.random()-.5)*9,vy:-Math.random()*11-3,s:5+Math.random()*5,c:any(col),a:Math.random()*6}));let t=0;cancelAnimationFrame(fxf);const go=()=>{x.clearRect(0,0,W,H);for(const p of P){p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++t<110)fxf=requestAnimationFrame(go);else x.clearRect(0,0,W,H)};go()}
+// ---------- Backup ----------
+$('bsave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'piano12',saved:today(),data:S},null,1)],{type:'application/json'}));a.download='piano-backup-'+today()+'.json';a.click();$('bmsg').textContent='Backup saved to your downloads.'};
+$('bload').onclick=()=>$('bfile').click();
+$('bfile').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text()),num=x=>typeof x=='number'&&isFinite(x);if(o.app!='piano12'||typeof o.data!='object')throw 0;const d=o.data,c={done:{},best:{},days:{},ch:{},got:{},miss:{},nm:{}};
+for(const k in d.done||{})if(/^\d+-\d-\d$/.test(k)&&num(d.done[k]))c.done[k]=d.done[k];for(const k in d.best||{})if(/^\w+$/.test(k)&&num(d.best[k]))c.best[k]=Math.min(100,d.best[k]);for(const k in d.days||{})if(/^\d{4}-\d\d-\d\d$/.test(k))c.days[k]=1;for(const k in d.got||{})if(/^\w+$/.test(k))c.got[k]=String(d.got[k]).slice(0,10);
+for(const k in d.ch||{}){const x=d.ch[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&(x?.t=='p'?SONGS[x.s]&&/^[RLB]$/.test(x.h):CHG[x?.s])&&num(x.g))c.ch[k]={t:x.t=='p'?'p':'g',s:x.s,g:x.g,...(x.t=='p'?{h:x.h}:{}),...(num(x.done)?{done:x.done}:{})}}
+for(const f of['miss','nm'])for(const k in d[f]||{})if(/^[\w#]+(:\d+)?$/.test(k)&&num(d[f][k]?.c)&&num(d[f][k]?.t))c[f][k]={c:d[f][k].c,t:d[f][k].t};
+merge(c);save();cur=pick();award(true);opts();drawAll();$('bmsg').textContent='Backup restored.'}catch{$('bmsg').textContent='That file is not a backup from this course.'}e.target.value=''};
+// ---------- Views ----------
+function view(){const v=['practice','course','hymns','games'].includes(location.hash.slice(1))?location.hash.slice(1):'practice';for(const k of['practice','course','hymns','games'])$('v-'+k).hidden=k!=v;for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.hash=='#'+v);if(v!='games'&&game)stopGame();if(v!='practice'&&!$('tube').hidden)$('tubex').click();if(v!='practice'&&(run||loopTo)){stop();reps=0;beat=from()}if(v=='practice'){draw();drawToday()}}
+function drawAll(){setDay(...cur);drawCourse()}
+addEventListener('hashchange',view);addEventListener('resize',draw);award(true);drawAll();setGame('keys');view()}
+</script></body></html>
